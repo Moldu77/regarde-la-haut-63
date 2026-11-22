@@ -1,0 +1,8 @@
+Dossier des images du site.
+
+Les vignettes de la section « Réalisations » sont actuellement dessinées
+en SVG et en dégradés CSS : ce sont des placeholders, pas des photos.
+La marche à suivre pour les remplacer est dans README.md, section
+« Remplacer les visuels ».
+
+Format conseillé : WebP, 1600 px de large, moins de 250 ko par image.

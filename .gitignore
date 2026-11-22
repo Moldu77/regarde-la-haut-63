@@ -1,0 +1,27 @@
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Identifiants — ne JAMAIS committer les accès FTP OVH.
+# Ils vont dans Settings > Secrets and variables > Actions, sur GitHub.
+.env
+.env.*
+*.key
+*.pem
+ftp-config*
+
+# Sources des médias (lourdes, hors du site livré)
+rushes/
+*.mov
+*.mp4.original
+
+# Divers
+node_modules/
+*.log

@@ -1,0 +1,37 @@
+# Déploiement automatique vers l'hébergement OVH à chaque push sur main.
+#
+# Avant la première utilisation, ajouter trois secrets dans GitHub :
+#   Settings > Secrets and variables > Actions > New repository secret
+#     FTP_SERVER    ftp.cluster0XX.hosting.ovh.net   (espace client OVH)
+#     FTP_USERNAME  identifiant FTP
+#     FTP_PASSWORD  mot de passe FTP
+#
+# Ne jamais écrire ces valeurs dans le dépôt.
+
+name: Déploiement OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # permet aussi de lancer le déploiement à la main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Envoyer les fichiers par FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Sur l'hébergement mutualisé OVH, le site est servi depuis www/
+          server-dir: ./www/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/README.md
+            **/img/LISEZMOI.txt

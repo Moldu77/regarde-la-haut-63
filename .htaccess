@@ -1,0 +1,72 @@
+# ═══════════════════════════════════════════════════════════════════
+#  Regarde là haut 63 — configuration Apache (hébergement OVH mutualisé)
+#  Ce fichier doit se trouver à la racine de www/.
+# ═══════════════════════════════════════════════════════════════════
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ── Page d'erreur ──────────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ── Forcer HTTPS ───────────────────────────────────────────────────
+# Sur l'hébergement mutualisé OVH, le site est derrière un répartiteur :
+# la variable %{HTTPS} n'est pas fiable, on lit l'en-tête transmis.
+# Active d'abord le certificat SSL gratuit dans l'espace client OVH,
+# sinon cette règle boucle sur une erreur.
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── Une seule adresse canonique ────────────────────────────────────
+# Garde une seule des deux règles, selon l'adresse que tu déclares
+# dans la Search Console. Ici : tout vers www.
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteCond %{HTTP_HOST} !^localhost [NC]
+RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── URL sans .html (optionnel) ─────────────────────────────────────
+# Décommente pour que /mentions-legales fonctionne aussi.
+# Les liens internes en .html continuent de marcher.
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME}.html -f
+# RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# ── Compression ────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ── Cache navigateur ───────────────────────────────────────────────
+# Le CSS et le JS sont mis en cache un mois. Après une modification,
+# force le rechargement en versionnant le lien dans les pages HTML :
+#   <link rel="stylesheet" href="css/style.css?v=2">
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 1 week"
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType text/css                  "access plus 1 month"
+  ExpiresByType application/javascript    "access plus 1 month"
+  ExpiresByType image/jpeg                "access plus 6 months"
+  ExpiresByType image/png                 "access plus 6 months"
+  ExpiresByType image/webp                "access plus 6 months"
+  ExpiresByType image/svg+xml             "access plus 6 months"
+  ExpiresByType video/mp4                 "access plus 6 months"
+</IfModule>
+
+# ── En-têtes de sécurité ───────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ── Encodage ───────────────────────────────────────────────────────
+AddDefaultCharset UTF-8
