@@ -60,86 +60,91 @@
     </script>
   </head>
   <body>
-    <header class="site-head" id="head">
-      <div class="wrap head-in">
-        <a class="brand" href="index.html">
-          <span class="brand-txt"
+    <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <span class="logo__text"
             >Regarde là haut 63<small>Photos et vidéos par drone</small></span
           >
         </a>
         <button
-          class="burger"
-          id="burger"
+          class="menu-toggle"
+          id="menu-toggle"
           aria-label="Ouvrir le menu"
           aria-expanded="false"
-          aria-controls="nav"
+          aria-controls="main-nav"
         >
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav" id="nav" aria-label="Navigation principale">
-          <a href="#apropos">Qui suis-je</a>
-          <a href="#services">Prestations</a>
+        <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+          <a href="#qui-suis-je">Qui suis-je</a>
+          <a href="#prestations">Prestations</a>
           <a href="#realisations">Réalisations</a>
           <a href="#methode">Méthode</a>
-          <a href="#zone">Zone d'intervention</a>
+          <a href="#zone-intervention">Zone d'intervention</a>
           <a href="#faq">FAQ</a>
-          <a class="btn btn-a" href="#contact">Demander un devis</a>
+          <a class="button button--primary" href="#contact"
+            >Demander un devis</a
+          >
         </nav>
       </div>
     </header>
 
     <main id="main">
       <div class="hero">
-        <video class="hero-video"></video>
+        <video class="hero__video"></video>
 
-        <div class="wrap hero-in">
-          <span class="hero-kicker"
+        <div class="container hero__content">
+          <span class="hero__location"
             >Thiers · Livradois-Forez · Puy-de-Dôme</span
           >
           <h1>Votre territoire vu d'un angle que personne n'a encore filmé.</h1>
-          <p class="lede">
+          <p class="intro-text">
             Captation vidéo et photo par drone pour les particuliers et les
             entreprises du bassin thiernois. Tournage, montage et livraison par
             une télépilote déclarée DGAC, assurée et basée sur place.
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-a" href="#contact">Demander un devis gratuit</a>
-            <a class="btn btn-ghost" href="#realisations"
+          <div class="hero__actions">
+            <a class="button button--primary" href="#contact"
+              >Demander un devis gratuit</a
+            >
+            <a class="button button--outline" href="#realisations"
               >Voir les réalisations</a
             >
           </div>
-          <dl class="telemetry">
+          <dl class="hero__stats">
             <div>
               <dt>Base opérationnelle</dt>
-              <dd class="num">45.8557° N, 3.5486° E <span>Thiers</span></dd>
+              <dd class="tabular-nums">
+                45.8557° N, 3.5486° E <span>Thiers</span>
+              </dd>
             </div>
             <div>
               <dt>Rayon sans frais</dt>
-              <dd class="num">40 km <span>autour de Thiers</span></dd>
+              <dd class="tabular-nums">40 km <span>autour de Thiers</span></dd>
             </div>
             <div>
               <dt>Plafond réglementaire</dt>
-              <dd class="num">120 m <span>catégorie ouverte</span></dd>
+              <dd class="tabular-nums">120 m <span>catégorie ouverte</span></dd>
             </div>
             <div>
               <dt>Livraison</dt>
-              <dd class="num">7 jours <span>ouvrés en moyenne</span></dd>
+              <dd class="tabular-nums">
+                7 jours <span>ouvrés en moyenne</span>
+              </dd>
             </div>
           </dl>
         </div>
       </div>
 
       <!-- ═══════════ QUI SUIS-JE ═══════════ -->
-      <section id="apropos" class="about">
-        <div class="wrap about-grid">
-          <div class="about-txt">
-            <span class="eyebrow">QUI SUIS-JE</span>
+      <section id="qui-suis-je" class="about">
+        <div class="container about__layout">
+          <div class="about__text">
+            <span class="section-label">QUI SUIS-JE</span>
             <h2>Une télépilote d'ici, pour filmer votre territoire.</h2>
 
-            <p class="lede">
-              Je m'appelle Elodie
-              
-            </p>
+            <p class="intro-text">Je m'appelle Elodie</p>
 
             <p>
               Basée dans le Puy-de-Dôme, j'interviens pour les particuliers
@@ -149,10 +154,13 @@
               qu'à profiter des images.
             </p>
 
-            <ul class="about-facts">
+            <ul class="about__facts">
               <li>
                 <b>Déclarée sur AlphaTango</b>
-                <span>le portail officiel de la DGAC pour les exploitants de drones</span>
+                <span
+                  >le portail officiel de la DGAC pour les exploitants de
+                  drones</span
+                >
               </li>
               <li>
                 <b>Formée A1/A3</b>
@@ -168,9 +176,11 @@
               </li>
             </ul>
 
-            <div class="about-cta">
-              <a class="btn btn-a" href="#contact">Parlons de votre projet</a>
-              <a class="btn btn-b" href="#realisations"
+            <div class="about__actions">
+              <a class="button button--primary" href="#contact"
+                >Parlons de votre projet</a
+              >
+              <a class="button button--secondary" href="#realisations"
                 >Voir mes réalisations</a
               >
             </div>
@@ -179,12 +189,12 @@
       </section>
 
       <!-- ═══════════ SERVICES ═══════════ -->
-      <section id="services">
-        <div class="wrap">
-          <div class="head-block">
-            <span class="eyebrow">PRESTATIONS</span>
+      <section id="prestations">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">PRESTATIONS</span>
             <h2>Valorisez votre événement, vos biens et votre savoir-faire.</h2>
-            <p class="lede">
+            <p class="intro-text">
               Des prises de vues aériennes en 4K avec des micro-drones de moins
               de 250&nbsp;g, discrets et presque inaudibles. Je m'occupe de
               toutes les démarches aéronautiques, vous recevez des images prêtes
@@ -192,12 +202,12 @@
             </p>
           </div>
 
-          <div class="grid g2 svc-grid">
+          <div class="grid grid--2-cols services__grid">
             <!-- ── Événementiel ── -->
-            <article class="card svc-group">
-              <header class="svc-head">
+            <article class="card service-card">
+              <header class="service-card__header">
                 <svg
-                  class="svc-ico"
+                  class="service-card__icon"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -212,20 +222,20 @@
                 </svg>
                 <div>
                   <h3>Événementiel</h3>
-                  <p class="svc-for">
+                  <p class="service-card__audience">
                     Événements d'entreprise, lancements de marque, séminaires,
                     festivals
                   </p>
                 </div>
               </header>
-              <p class="svc-intro">
+              <p class="service-card__intro">
                 Valorisez votre événement autrement avec une solution clé en
                 main, ultra-légère et 100&nbsp;% sécurisée.
               </p>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Pack « Micro-Drone » clé en main</h4>
-                <ul class="svc-list">
+                <ul class="offer__features">
                   <li>
                     <b>Présence sur site</b> : captation des moments clés,
                     photos et vidéos aériennes et au sol en 4K Ultra HD.
@@ -241,14 +251,14 @@
                     sonore pour vos invités.
                   </li>
                 </ul>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li><span>Tarif</span><b>Sur devis</b></li>
                 </ul>
               </div>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Livrables au choix</h4>
-                <ul class="svc-list">
+                <ul class="offer__features">
                   <li>Vidéos et photos brutes, non triées</li>
                   <li>
                     Clip « teaser » de 60 à 90&nbsp;s : montage dynamique,
@@ -262,20 +272,20 @@
                     le web
                   </li>
                 </ul>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
                     <span>Livraison par lien sécurisé</span
-                    ><b class="num">5 jours ouvrés</b>
+                    ><b class="tabular-nums">5 jours ouvrés</b>
                   </li>
                 </ul>
               </div>
             </article>
 
             <!-- ── Immobilier ── -->
-            <article class="card svc-group">
-              <header class="svc-head">
+            <article class="card service-card">
+              <header class="service-card__header">
                 <svg
-                  class="svc-ico"
+                  class="service-card__icon"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -290,57 +300,58 @@
                 </svg>
                 <div>
                   <h3>Immobilier et valorisation de biens</h3>
-                  <p class="svc-for">
+                  <p class="service-card__audience">
                     Agents immobiliers, architectes, gîtes, chambres d'hôtes
                   </p>
                 </div>
               </header>
-              <p class="svc-intro">
+              <p class="service-card__intro">
                 Déclenchez le coup de cœur, montrez l'environnement du bien et
                 boostez l'impact de vos annonces (jusqu'à 4 fois plus de clics),
                 grâce à un vol ultra discret à un prix tout doux.
               </p>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Banque d'images aériennes</h4>
                 <p>
                   Une bibliothèque d'images professionnelles pour tous vos
                   supports de communication.
                 </p>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
-                    <span>Photos triées</span><b class="num">dès 150&nbsp;€*</b>
+                    <span>Photos triées</span
+                    ><b class="tabular-nums">dès 150&nbsp;€*</b>
                   </li>
                 </ul>
               </div>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Pack photos + vidéos 4K</h4>
                 <p>
                   Faites rêver vos futurs clients avec une vue spectaculaire de
                   votre bien.
                 </p>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
                     <span
                       >Photos triées, vidéos brutes et montage réseaux
                       sociaux</span
-                    ><b class="num">dès 290&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 290&nbsp;€*</b>
                   </li>
                 </ul>
               </div>
 
-              <p class="svc-note">
+              <p class="service-card__note">
                 Tarif dégressif pour plusieurs missions le même jour sur un même
                 secteur.
               </p>
             </article>
 
             <!-- ── Inspection ── -->
-            <article class="card svc-group">
-              <header class="svc-head">
+            <article class="card service-card">
+              <header class="service-card__header">
                 <svg
-                  class="svc-ico"
+                  class="service-card__icon"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -355,53 +366,53 @@
                 </svg>
                 <div>
                   <h3>Inspection technique et rénovation</h3>
-                  <p class="svc-for">
+                  <p class="service-card__audience">
                     Couvreurs, charpentiers, zingueurs, façadiers, experts en
                     assurance
                   </p>
                 </div>
               </header>
-              <p class="svc-intro">
+              <p class="service-card__intro">
                 Inspectez une toiture ou une structure haute pour établir un
                 devis, sans échafaudage ni nacelle. Rapidité et sécurité
                 garanties.
               </p>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Analyse en direct</h4>
                 <p>
                   Photos 4K des points critiques (tuiles, faîtage, chéneaux,
                   cheminées, fissures…), visibles en direct sur site avec votre
                   client. Banque photo livrée en moins de 24&nbsp;h.
                 </p>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
                     <span
                       >Dégressif si plusieurs interventions le même jour</span
-                    ><b class="num">dès 150&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 150&nbsp;€*</b>
                   </li>
                 </ul>
               </div>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Pack inspection / devis</h4>
                 <p>
                   Photos et vidéos 4K pour un diagnostic ou un devis, sans vous
                   déplacer. Images et vidéos brutes livrées en moins de
                   72&nbsp;h.
                 </p>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
                     <span>Dégressif dès 3 demandes par trimestre</span
-                    ><b class="num">dès 250&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 250&nbsp;€*</b>
                   </li>
                 </ul>
               </div>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>
                   Vérification toiture post-tempête
-                  <span class="pill">Particuliers</span>
+                  <span class="badge">Particuliers</span>
                 </h4>
                 <p>
                   Après un coup de vent ou de la grêle, un contrôle visuel en
@@ -409,20 +420,20 @@
                   toit. Un rapport transparent pour votre assurance ou avant de
                   faire venir un artisan.
                 </p>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
                     <span>10 photos non triées</span
-                    ><b class="num">dès 150&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 150&nbsp;€*</b>
                   </li>
                 </ul>
               </div>
             </article>
 
             <!-- ── Chantier & BTP ── -->
-            <article class="card svc-group">
-              <header class="svc-head">
+            <article class="card service-card">
+              <header class="service-card__header">
                 <svg
-                  class="svc-ico"
+                  class="service-card__icon"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -439,86 +450,88 @@
                 </svg>
                 <div>
                   <h3>Suivi de chantier et BTP</h3>
-                  <p class="svc-for">
+                  <p class="service-card__audience">
                     Conducteurs de travaux, promoteurs, architectes, gros œuvre,
                     entreprises de rénovation
                   </p>
                 </div>
               </header>
-              <p class="svc-intro">
+              <p class="service-card__intro">
                 Suivez l'avancement des travaux sans vous déplacer, sécurisez
                 les livraisons d'étapes, alimentez vos rapports techniques et
                 valorisez votre savoir-faire auprès de vos donneurs d'ordres.
               </p>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Suivi de chantier</h4>
                 <p>
                   Passages réguliers depuis un point de vue fixe défini à
                   l'avance, pour un rendu chronologique impeccable. Montage
                   vidéo pour les réseaux sociaux possible en fin de chantier.
                 </p>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
                     <span>Photos 4K brutes, par passage</span
-                    ><b class="num">dès 150&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 150&nbsp;€*</b>
                   </li>
                   <li>
                     <span>Photos + vidéos 4K brutes, par passage</span
-                    ><b class="num">dès 200&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 200&nbsp;€*</b>
                   </li>
                 </ul>
               </div>
 
-              <div class="svc">
+              <div class="offer">
                 <h4>Avant / après rénovation</h4>
                 <p>
                   Montrez la transformation de vos chantiers : un indispensable
                   pour votre communication.
                 </p>
-                <ul class="svc-opts">
+                <ul class="offer__prices">
                   <li>
                     <span>Photos 4K brutes</span
-                    ><b class="num">dès 150&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 150&nbsp;€*</b>
                   </li>
                   <li>
                     <span>Photos triées + montage réseaux sociaux</span
-                    ><b class="num">dès 250&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 250&nbsp;€*</b>
                   </li>
                   <li>
                     <span>Photos + vidéos 4K, sans tri ni montage</span
-                    ><b class="num">dès 250&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 250&nbsp;€*</b>
                   </li>
                   <li>
                     <span>Photos + vidéos 4K + teaser de 30 à 60&nbsp;s</span
-                    ><b class="num">dès 350&nbsp;€*</b>
+                    ><b class="tabular-nums">dès 350&nbsp;€*</b>
                   </li>
                 </ul>
               </div>
 
-              <p class="svc-note">
+              <p class="service-card__note">
                 Forfait fidélité possible avec tarif dégressif.
               </p>
             </article>
           </div>
 
-          <div class="svc-foot">
+          <div class="services__footer">
             <p>
               * Frais de déplacement inclus dans un rayon de 25&nbsp;km autour
               de Clermont-Ferrand. Au-delà : 0,50&nbsp;€/km.
             </p>
-            <a class="btn btn-a" href="#contact">Demander un devis gratuit</a>
+            <a class="button button--primary" href="#contact"
+              >Demander un devis gratuit</a
+            >
           </div>
         </div>
       </section>
 
       <!-- ═══════════ RÉALISATIONS ═══════════ -->
       <section id="realisations">
-        <div class="wrap">
-          <div class="head-block">
-            <span class="eyebrow">RÉALISATIONS</span>
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">RÉALISATIONS</span>
             <h2>Quelques vols récents.</h2>
-            <p class="lede">
+            <p class="intro-text">
               Un aperçu des images tournées dans le Puy-de-Dôme. Lancez une
               vidéo pour la regarder en entier.
             </p>
@@ -527,15 +540,15 @@
           <!-- Titres à compléter avec la cliente : remplacer chaque
                « Titre à compléter » (le h3 sert aussi de nom accessible
                à la vidéo via aria-labelledby). -->
-          <div class="real-grid">
-            <article class="card real">
-              <div class="real-media">
+          <div class="portfolio__grid">
+            <article class="card video-card">
+              <div class="video-card__media">
                 <video
                   controls
                   preload="none"
                   playsinline
                   poster="video/mariage-momo-juju.jpg"
-                  aria-labelledby="real-1"
+                  aria-labelledby="video-title-1"
                 >
                   <source
                     src="video/mariage-momo-juju.webm"
@@ -543,99 +556,99 @@
                   />
                 </video>
               </div>
-              <div class="real-body">
-                <span class="chip num">0:51</span>
-                <h3 id="real-1">Titre à compléter</h3>
+              <div class="video-card__body">
+                <span class="tag tabular-nums">0:51</span>
+                <h3 id="video-title-1">Titre à compléter</h3>
               </div>
             </article>
 
-            <article class="card real">
-              <div class="real-media">
+            <article class="card video-card">
+              <div class="video-card__media">
                 <video
                   controls
                   preload="none"
                   playsinline
                   poster="video/chapelle.jpg"
-                  aria-labelledby="real-2"
+                  aria-labelledby="video-title-2"
                 >
                   <source src="video/chapelle.webm" type="video/webm" />
                 </video>
               </div>
-              <div class="real-body">
-                <span class="chip num">0:48</span>
-                <h3 id="real-2">Titre à compléter</h3>
+              <div class="video-card__body">
+                <span class="tag tabular-nums">0:48</span>
+                <h3 id="video-title-2">Titre à compléter</h3>
               </div>
             </article>
 
-            <article class="card real">
-              <div class="real-media">
+            <article class="card video-card">
+              <div class="video-card__media">
                 <video
                   controls
                   preload="none"
                   playsinline
                   poster="video/puy-de-dome.jpg"
-                  aria-labelledby="real-3"
+                  aria-labelledby="video-title-3"
                 >
                   <source src="video/puy-de-dome.webm" type="video/webm" />
                 </video>
               </div>
-              <div class="real-body">
-                <span class="chip num">0:37</span>
-                <h3 id="real-3">Titre à compléter</h3>
+              <div class="video-card__body">
+                <span class="tag tabular-nums">0:37</span>
+                <h3 id="video-title-3">Titre à compléter</h3>
               </div>
             </article>
 
-            <article class="card real">
-              <div class="real-media">
+            <article class="card video-card">
+              <div class="video-card__media">
                 <video
                   controls
                   preload="none"
                   playsinline
                   poster="video/cette-fois.jpg"
-                  aria-labelledby="real-4"
+                  aria-labelledby="video-title-4"
                 >
                   <source src="video/cette-fois.webm" type="video/webm" />
                 </video>
               </div>
-              <div class="real-body">
-                <span class="chip num">1:08</span>
-                <h3 id="real-4">Titre à compléter</h3>
+              <div class="video-card__body">
+                <span class="tag tabular-nums">1:08</span>
+                <h3 id="video-title-4">Titre à compléter</h3>
               </div>
             </article>
 
-            <article class="card real">
-              <div class="real-media is-fit">
+            <article class="card video-card">
+              <div class="video-card__media video-card__media--contain">
                 <video
                   controls
                   preload="none"
                   playsinline
                   poster="video/realisation-0708.jpg"
-                  aria-labelledby="real-5"
+                  aria-labelledby="video-title-5"
                 >
                   <source src="video/realisation-0708.webm" type="video/webm" />
                 </video>
               </div>
-              <div class="real-body">
-                <span class="chip num">1:07</span>
-                <h3 id="real-5">Titre à compléter</h3>
+              <div class="video-card__body">
+                <span class="tag tabular-nums">1:07</span>
+                <h3 id="video-title-5">Titre à compléter</h3>
               </div>
             </article>
 
-            <article class="card real">
-              <div class="real-media is-fit">
+            <article class="card video-card">
+              <div class="video-card__media video-card__media--contain">
                 <video
                   controls
                   preload="none"
                   playsinline
                   poster="video/realisation-0706.jpg"
-                  aria-labelledby="real-6"
+                  aria-labelledby="video-title-6"
                 >
                   <source src="video/realisation-0706.webm" type="video/webm" />
                 </video>
               </div>
-              <div class="real-body">
-                <span class="chip num">0:44</span>
-                <h3 id="real-6">Titre à compléter</h3>
+              <div class="video-card__body">
+                <span class="tag tabular-nums">0:44</span>
+                <h3 id="video-title-6">Titre à compléter</h3>
               </div>
             </article>
           </div>
@@ -644,11 +657,11 @@
 
       <!-- ═══════════ MÉTHODE — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
       <section id="methode">
-        <div class="wrap">
-          <div class="head-block">
-            <span class="eyebrow">MÉTHODE</span>
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">MÉTHODE</span>
             <h2>Titre à écrire</h2>
-            <p class="lede">Chapô à écrire.</p>
+            <p class="intro-text">Chapô à écrire.</p>
           </div>
 
           <!-- contenu de la section -->
@@ -656,12 +669,12 @@
       </section>
 
       <!-- ═══════════ CONFORMITÉ — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
-      <section id="conformite">
-        <div class="wrap">
-          <div class="head-block">
-            <span class="eyebrow">CADRE RÉGLEMENTAIRE</span>
+      <section id="cadre-reglementaire">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">CADRE RÉGLEMENTAIRE</span>
             <h2>Titre à écrire</h2>
-            <p class="lede">Chapô à écrire.</p>
+            <p class="intro-text">Chapô à écrire.</p>
           </div>
 
           <!-- contenu de la section -->
@@ -669,12 +682,12 @@
       </section>
 
       <!-- ═══════════ ZONE — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
-      <section id="zone">
-        <div class="wrap">
-          <div class="head-block">
-            <span class="eyebrow">ZONE D'INTERVENTION</span>
+      <section id="zone-intervention">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">ZONE D'INTERVENTION</span>
             <h2>Titre à écrire</h2>
-            <p class="lede">Chapô à écrire.</p>
+            <p class="intro-text">Chapô à écrire.</p>
           </div>
 
           <!-- contenu de la section -->
@@ -683,11 +696,11 @@
 
       <!-- ═══════════ FAQ — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
       <section id="faq">
-        <div class="wrap">
-          <div class="head-block">
-            <span class="eyebrow">FAQ</span>
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">FAQ</span>
             <h2>Titre à écrire</h2>
-            <p class="lede">Chapô à écrire.</p>
+            <p class="intro-text">Chapô à écrire.</p>
           </div>
 
           <!-- contenu de la section -->
@@ -696,11 +709,11 @@
 
       <!-- ═══════════ CONTACT — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
       <section id="contact">
-        <div class="wrap">
-          <div class="head-block">
-            <span class="eyebrow">CONTACT</span>
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label">CONTACT</span>
             <h2>Titre à écrire</h2>
-            <p class="lede">Chapô à écrire.</p>
+            <p class="intro-text">Chapô à écrire.</p>
           </div>
 
           <!-- contenu de la section -->
@@ -708,11 +721,11 @@
       </section>
     </main>
 
-    <footer class="site-foot">
-      <div class="wrap">
-        <div class="foot-grid">
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
           <div>
-            <span class="brand-txt" style="font-size: 1.1rem"
+            <span class="logo__text" style="font-size: 1.1rem"
               >Regarde là haut<small>Photos et vidéos par drone</small></span
             >
             <p style="margin-top: 14px; max-width: 38ch; line-height: 1.6">
@@ -722,11 +735,11 @@
             <p
               style="
                 margin-top: 14px;
-                font-family: var(--f-display);
+                font-family: var(--font-heading);
                 font-size: 0.82rem;
               "
             >
-              contact@regardelahaut63.fr<br /><span class="todo"
+              contact@regardelahaut63.fr<br /><span class="placeholder"
                 >06 38 90 62 87</span
               >
             </p>
@@ -734,10 +747,10 @@
           <div>
             <h4>Prestations</h4>
             <ul>
-              <li><a href="#services">Immobilier</a></li>
-              <li><a href="#services">Mariage et événements</a></li>
-              <li><a href="#services">Suivi de chantier</a></li>
-              <li><a href="#services">Inspection de toiture</a></li>
+              <li><a href="#prestations">Immobilier</a></li>
+              <li><a href="#prestations">Mariage et événements</a></li>
+              <li><a href="#prestations">Suivi de chantier</a></li>
+              <li><a href="#prestations">Inspection de toiture</a></li>
             </ul>
           </div>
           <div>
@@ -751,12 +764,14 @@
               </li>
               <li><a href="politique-cookies.html">Gestion des cookies</a></li>
               <li><a href="cgv.html">Conditions générales de vente</a></li>
-              <li><a href="#conformite">Cadre réglementaire</a></li>
+              <li><a href="#cadre-reglementaire">Cadre réglementaire</a></li>
             </ul>
           </div>
         </div>
-        <div class="foot-bottom">
-          <span>© 2026 Regarde là haut 63 — <span class="todo"></span></span>
+        <div class="site-footer__bottom">
+          <span
+            >© 2026 Regarde là haut 63 — <span class="placeholder"></span
+          ></span>
           <span>Thiers · Puy-de-Dôme · Auvergne-Rhône-Alpes</span>
         </div>
       </div>

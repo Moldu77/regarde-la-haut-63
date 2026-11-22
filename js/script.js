@@ -8,17 +8,22 @@
 (function () {
   "use strict";
 
-  var head   = document.getElementById("head");
-  var nav    = document.getElementById("nav");
-  var burger = document.getElementById("burger");
+  /* const par défaut, let seulement si la variable doit être réaffectée.
+     var est à éviter : sa portée est la fonction entière (pas le bloc)
+     et il est « remonté » en haut de la fonction, source de bugs. */
+  const siteHeader = document.getElementById("site-header");
+  const mainNav = document.getElementById("main-nav");
+  const menuToggle = document.getElementById("menu-toggle");
 
   /* Respecte le réglage système « réduire les animations ».
      À appeler avant toute animation de défilement. */
   function prefersReduced() {
-    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
-    catch (e) { return false; }
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) {
+      return false;
+    }
   }
-
 
   /* ───────────────────────────────────────────────────────────────
      1. MENU MOBILE — fourni comme modèle
@@ -28,52 +33,60 @@
        · on tient aria-expanded à jour, sinon le menu est muet pour
          un lecteur d'écran.
      ─────────────────────────────────────────────────────────────── */
-  function isMobile() { return window.matchMedia("(max-width: 920px)").matches; }
-
-  function closeNav() {
-    if (!nav || !burger) return;
-    if (isMobile()) { nav.hidden = true; burger.setAttribute("aria-expanded", "false"); }
-    else { nav.hidden = false; }
+  function isMobile() {
+    return window.matchMedia("(max-width: 920px)").matches;
   }
 
-  if (burger && nav) {
-    burger.addEventListener("click", function () {
-      var opening = nav.hidden;
-      nav.hidden = !opening;
-      burger.setAttribute("aria-expanded", String(opening));
+  function closeNav() {
+    if (!mainNav || !menuToggle) return;
+    if (isMobile()) {
+      mainNav.hidden = true;
+      menuToggle.setAttribute("aria-expanded", "false");
+    } else {
+      mainNav.hidden = false;
+    }
+  }
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", function () {
+      const opening = mainNav.hidden;
+      mainNav.hidden = !opening;
+      menuToggle.setAttribute("aria-expanded", String(opening));
     });
 
     window.addEventListener("resize", function () {
-      if (!isMobile()) { nav.hidden = false; burger.setAttribute("aria-expanded", "false"); }
-      else if (burger.getAttribute("aria-expanded") !== "true") { nav.hidden = true; }
+      if (!isMobile()) {
+        mainNav.hidden = false;
+        menuToggle.setAttribute("aria-expanded", "false");
+      } else if (menuToggle.getAttribute("aria-expanded") !== "true") {
+        mainNav.hidden = true;
+      }
     });
 
     closeNav();
 
     document.addEventListener("click", function (e) {
-      if (e.target.closest && e.target.closest(".nav a")) closeNav();
+      if (e.target.closest && e.target.closest(".main-nav a")) closeNav();
     });
   }
 
-
   /* ───────────────────────────────────────────────────────────────
      2. OMBRE DU HEADER AU DÉFILEMENT — À ÉCRIRE
-     Objectif : ajouter la classe "stuck" sur #head dès que la page
+     Objectif : ajouter la classe "is-scrolled" sur #site-header dès que la page
      a défilé de plus de 12 px, la retirer sinon.
 
      Indices :
        · window.pageYOffset donne la position de défilement ;
-       · element.classList.toggle("stuck", condition) fait les deux
+       · element.classList.toggle("is-scrolled", condition) fait les deux
          sens en une ligne ;
        · l'événement scroll se déclenche des dizaines de fois par
          seconde : passe { passive: true } en 3e argument, et regarde
          requestAnimationFrame pour ne travailler qu'une fois par image.
      ─────────────────────────────────────────────────────────────── */
 
-
   /* ───────────────────────────────────────────────────────────────
      3. DÉFILEMENT DOUX SUR LES ANCRES — À ÉCRIRE
-     Objectif : un clic sur <a href="#services"> fait défiler en douceur
+     Objectif : un clic sur <a href="#prestations"> fait défiler en douceur
      au lieu de sauter.
 
      Indices :
@@ -86,7 +99,6 @@
        · pour le top : t.getBoundingClientRect().top + window.pageYOffset
          moins ~70 px, sinon le header collant recouvre le titre.
      ─────────────────────────────────────────────────────────────── */
-
 
   /* ───────────────────────────────────────────────────────────────
      4. FILTRES DES RÉALISATIONS — À ÉCRIRE
@@ -107,7 +119,6 @@
        · utilise it.hidden, le CSS prévoit déjà .work-item[hidden].
      ─────────────────────────────────────────────────────────────── */
 
-
   /* ───────────────────────────────────────────────────────────────
      6. FORMULAIRE DE DEVIS — À ÉCRIRE
      Objectif : valider les champs obligatoires, afficher un message
@@ -126,7 +137,6 @@
          tard, quand le formulaire sera branché (voir README.md).
      ─────────────────────────────────────────────────────────────── */
 
-
   /* ───────────────────────────────────────────────────────────────
      7. BOUTONS « COPIER » — À ÉCRIRE
      Objectif : copier l'adresse e-mail au clic, et le dire à l'usager.
@@ -137,5 +147,4 @@
          prévois un repli, ne laisse jamais le bouton sans réaction ;
        · remets le libellé d'origine après ~1,5 s avec setTimeout.
      ─────────────────────────────────────────────────────────────── */
-
 })();

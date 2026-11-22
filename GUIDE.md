@@ -50,7 +50,7 @@ git commit -m "feat: section prestations"
 | Fourni | Pourquoi |
 |---|---|
 | Palette et variables CSS | Elles viennent du logo, tu ne peux pas les deviner |
-| Reset, typographie, utilitaires | `.wrap`, `.btn`, `.eyebrow`, `.grid`, `.card` |
+| Reset, typographie, utilitaires | `.container`, `.button`, `.section-label`, `.grid`, `.card` |
 | Header, hero, pied de page | Ton modèle de référence |
 | Pages légales | C'est du contenu juridique, pas un exercice de code |
 | `.htaccess`, workflow, SEO | De l'infrastructure, pas de l'apprentissage |
@@ -68,7 +68,7 @@ Tu écris : les huit sections, leur CSS, et six des sept blocs de `js/script.js`
 ### Étape 1 — Prestations
 
 Deux colonnes côte à côte : Particuliers et Professionnels. Chaque colonne a
-un en-tête (`.svc-head`) et une liste d'items (`.svc`) : icône, titre,
+un en-tête (`.service-card__header`) et une liste d'items (`.offer`) : icône, titre,
 description, fourchette de prix.
 
 **Indices**
@@ -79,7 +79,7 @@ description, fourchette de prix.
 - Les icônes SVG : mets `stroke="currentColor"` dessus. Elles prendront
   automatiquement la couleur du texte parent, donc du thème clair ou sombre.
 - Sépare les items par une bordure basse, et retire-la sur le dernier avec
-  `.svc:last-child { border-bottom: 0 }`.
+  `.offer:last-child { border-bottom: 0 }`.
 
 ### Étape 2 — Réalisations
 
@@ -92,9 +92,9 @@ Une barre de filtres, puis une grille de cartes. Chaque carte : un visuel en
   et `auto-fit` ne font pas la même chose — `auto-fill` garde des colonnes
   vides en réserve, `auto-fit` les écrase. Pour une galerie, `auto-fill`.
 - Le visuel : `aspect-ratio: 16/10` tient la proportion sans JavaScript.
-- Les crêtes dessinées : `<svg><use href="#rdg-a"/></svg>` réutilise les
+- Les crêtes dessinées : `<svg><use href="#ridge-a"/></svg>` réutilise les
   symboles déjà déclarés en haut de `index.html`. Trois variantes
-  disponibles : `#rdg-a`, `#rdg-b`, `#rdg-c`.
+  disponibles : `#ridge-a`, `#ridge-b`, `#ridge-c`.
 - Prépare le filtrage dès maintenant : `data-cat="particulier"` sur chaque
   carte, `data-filter="particulier"` sur chaque bouton.
 

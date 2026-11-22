@@ -33,7 +33,7 @@ Aucune étape de build : les fichiers du dépôt sont exactement ceux qui sont s
 ## Travailler en local
 
 Ouvrir le dossier dans VS Code, puis clic droit sur `index.html` →
-*Open with Live Server*. Sans l'extension :
+_Open with Live Server_. Sans l'extension :
 
 ```bash
 python3 -m http.server 8000     # puis http://localhost:8000
@@ -49,7 +49,7 @@ python3 -m http.server 8000     # puis http://localhost:8000
 2. Se connecter en SFTP (FileZilla, Cyberduck).
 3. Déposer **le contenu** du dépôt dans le dossier `www/`, pas le dossier lui-même.
 4. Activer le certificat SSL gratuit (Let's Encrypt) dans l'espace client,
-   onglet *Multisite*. **À faire avant** de tester le site : la règle HTTPS
+   onglet _Multisite_. **À faire avant** de tester le site : la règle HTTPS
    du `.htaccess` boucle tant que le certificat n'est pas actif.
 5. Vérifier que `https://www.regardelahaut63.fr` répond, et que la version
    sans `www` redirige bien vers celle avec.
@@ -58,13 +58,13 @@ python3 -m http.server 8000     # puis http://localhost:8000
 
 Le workflow `deploy.yml` envoie les fichiers à chaque push sur `main`.
 Il faut d'abord créer trois secrets dans GitHub
-(*Settings → Secrets and variables → Actions*) :
+(_Settings → Secrets and variables → Actions_) :
 
-| Secret | Valeur |
-|---|---|
-| `FTP_SERVER` | `ftp.cluster0XX.hosting.ovh.net` — visible dans l'espace client |
-| `FTP_USERNAME` | identifiant FTP |
-| `FTP_PASSWORD` | mot de passe FTP |
+| Secret         | Valeur                                                          |
+| -------------- | --------------------------------------------------------------- |
+| `FTP_SERVER`   | `ftp.cluster0XX.hosting.ovh.net` — visible dans l'espace client |
+| `FTP_USERNAME` | identifiant FTP                                                 |
+| `FTP_PASSWORD` | mot de passe FTP                                                |
 
 Ces valeurs ne doivent jamais apparaître dans un fichier du dépôt.
 
@@ -76,22 +76,22 @@ Les informations manquantes sont surlignées en orange sur les pages légales.
 Pour les lister :
 
 ```bash
-grep -rn 'class="todo"' *.html
+grep -rn 'class="placeholder"' *.html
 ```
 
-| Où | Information |
-|---|---|
-| Partout | Prénom, nom, téléphone |
-| Mentions légales | Statut juridique, adresse du siège, SIRET, code APE |
+| Où               | Information                                                         |
+| ---------------- | ------------------------------------------------------------------- |
+| Partout          | Prénom, nom, téléphone                                              |
+| Mentions légales | Statut juridique, adresse du siège, SIRET, code APE                 |
 | Mentions légales | Régime de TVA, ou mention « TVA non applicable, art. 293 B du CGI » |
 | Mentions légales | N° d'exploitant UAS AlphaTango, attestation de formation télépilote |
-| Mentions légales | Assureur et n° de police RC aérienne |
-| Mentions légales | Hébergeur (OVH SAS, 2 rue Kellermann, 59100 Roubaix) |
-| Mentions légales | **Médiateur de la consommation** |
-| Confidentialité | Sous-traitants réels : hébergeur, transfert de fichiers, comptable |
-| Cookies | Outil de mesure d'audience, s'il est installé |
-| CGV | Régime de TVA, tarif horaire des corrections supplémentaires |
-| Partout | Nom de domaine réel, si différent de `regardelahaut63.fr` |
+| Mentions légales | Assureur et n° de police RC aérienne                                |
+| Mentions légales | Hébergeur (OVH SAS, 2 rue Kellermann, 59100 Roubaix)                |
+| Mentions légales | **Médiateur de la consommation**                                    |
+| Confidentialité  | Sous-traitants réels : hébergeur, transfert de fichiers, comptable  |
+| Cookies          | Outil de mesure d'audience, s'il est installé                       |
+| CGV              | Régime de TVA, tarif horaire des corrections supplémentaires        |
+| Partout          | Nom de domaine réel, si différent de `regardelahaut63.fr`           |
 
 > L'adhésion à un **médiateur de la consommation** est obligatoire dès qu'on
 > vend à des particuliers (art. L.612-1 du code de la consommation). C'est le
@@ -128,7 +128,7 @@ remplacer dans `index.html` :
 ```html
 <div class="shot" style="--s1:#A66C86;--s2:#E3AEB4;--s3:#FBE2B8">
   <span class="tag">Immobilier</span><span class="dur">0:42</span>
-  <svg style="color:#7A4A63"><use href="#rdg-a"/></svg>
+  <svg style="color:#7A4A63"><use href="#ridge-a" /></svg>
 </div>
 ```
 
@@ -136,9 +136,13 @@ par :
 
 ```html
 <div class="shot">
-  <img src="img/escoutoux.webp"
-       alt="Vue aérienne d'une maison de bourg et de son verger, à Escoutoux"
-       width="1600" height="1000" loading="lazy">
+  <img
+    src="img/escoutoux.webp"
+    alt="Vue aérienne d'une maison de bourg et de son verger, à Escoutoux"
+    width="1600"
+    height="1000"
+    loading="lazy"
+  />
   <span class="tag">Immobilier</span><span class="dur">0:42</span>
 </div>
 ```
@@ -146,7 +150,12 @@ par :
 puis ajouter à la fin de `css/style.css` :
 
 ```css
-.shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 ```
 
 Les attributs `alt` comptent pour l'accessibilité et le référencement :
