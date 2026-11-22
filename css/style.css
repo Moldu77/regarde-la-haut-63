@@ -489,7 +489,11 @@ section {
 
 /* Le bouton « Demander un devis » garde son style de bouton */
 .main-nav a.button--primary {
-  color: var(--on-accent);
+  color: var(--accent-soft);
+}
+
+a.button--primary:hover{
+  background-color: #bc3a69;
 }
 
 /* ── Bouton « burger » du menu mobile (3 traits) ─────────────────── */
