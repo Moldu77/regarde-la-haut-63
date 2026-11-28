@@ -1,8 +1,17 @@
-Dossier des images du site.
+Dossier des images du site (tout ce qui est ici est mis en ligne).
 
-Les vignettes de la section « Réalisations » sont actuellement dessinées
-en SVG et en dégradés CSS : ce sont des placeholders, pas des photos.
-La marche à suivre pour les remplacer est dans README.md, section
-« Remplacer les visuels ».
+  img/logo/           drone du logo affiché dans l'en-tête
+  img/favicons/       icônes d'onglet et d'écran d'accueil (PNG : format
+                      exigé par Apple pour l'icône d'écran d'accueil)
+  img/realisations/   images d'aperçu des vidéos (attribut poster)
 
-Format conseillé : WebP, 1600 px de large, moins de 250 ko par image.
+  favicon.ico est à la racine du site : les navigateurs le cherchent là.
+
+Règles :
+  · Format WebP, 1600 px de large au maximum, moins de 250 ko par image.
+  · Noms en minuscules, sans accents ni espaces : portrait-elodie.webp.
+  · Les originaux (photos brutes, logo complet) vont dans _sources/,
+    qui n'est pas envoyé sur le serveur.
+
+Pour convertir une photo :
+  bash _sources/optimiser-images.sh _sources/photos/ma-photo.jpg img/

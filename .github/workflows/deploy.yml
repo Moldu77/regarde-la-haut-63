@@ -35,3 +35,4 @@ jobs:
             **/.git*/**
             **/README.md
             **/img/LISEZMOI.txt
+            **/_sources/**

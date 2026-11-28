@@ -59,6 +59,7 @@
   /* États */
   --ok: #2f6b4f;
   --warn: #9a6a10;
+  --error: #b3261e;           /* champ de formulaire mal rempli */
 
   /* Paysage (dessins SVG des crêtes) */
   --sky-1: #fad9d1;
@@ -368,34 +369,43 @@ section {
   font-family: var(--font-heading);
 }
 
-/* ── Effet de survol commun aux cartes cliquables ou animées ────── */
+/* ── Effet de survol commun à toutes les cartes ──────────────────────
+   La carte se soulève, sa bordure se teinte de rose et une ombre
+   rosée apparaît dessous. Chaque type de carte ajoute ensuite son
+   propre détail (icône, numéro…) dans sa section. */
 .service-card,
-.video-card {
+.video-card,
+.timeline__step {
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 /* Réservé aux appareils avec souris : sur écran tactile, l'effet
    resterait « collé » après un appui. */
 @media (hover: hover) {
   .service-card:hover,
-  .video-card:hover {
-    border-color: var(--line-strong);
-    box-shadow: 0 18px 40px -24px
-      color-mix(in srgb, var(--ink) 35%, transparent);
-    transform: translateY(-3px);
+  .video-card:hover,
+  .timeline__step:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    box-shadow:
+      0 2px 6px -2px color-mix(in srgb, var(--ink) 12%, transparent),
+      0 24px 48px -22px color-mix(in srgb, var(--accent) 40%, transparent);
+    transform: translateY(-6px);
   }
 }
 
+/* Réglage système « réduire les animations » : pas de mouvement,
+   la bordure et l'ombre suffisent à signaler le survol. */
 @media (prefers-reduced-motion: reduce) {
   .service-card,
   .service-card:hover,
   .video-card,
-  .video-card:hover {
+  .video-card:hover,
+  .timeline__step,
+  .timeline__step:hover {
     transform: none;
-    transition: none;
   }
 }
 
@@ -438,10 +448,39 @@ section {
   text-decoration: none;
 }
 
+/* Le drone du logo (img/logo-drone.webp, fond transparent).
+   On fixe la hauteur, la largeur suit les proportions de l'image. */
 .logo__icon {
   flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
+  width: auto;
+  height: 36px;
+}
+
+/* Petits téléphones : on resserre le logo pour que le bouton du menu
+   tienne sur la même ligne. */
+@media (max-width: 400px) {
+  .site-header__inner {
+    gap: 12px;
+  }
+
+  .logo {
+    gap: 7px;
+  }
+
+  .logo__icon {
+    height: 26px;
+  }
+
+  .logo__text small {
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Très petits écrans (320 px) : le slogan sous le nom est masqué. */
+@media (max-width: 340px) {
+  .site-header .logo__text small {
+    display: none;
+  }
 }
 
 .logo__text {
@@ -875,6 +914,19 @@ a.button--primary:hover{
   color: var(--accent);
   box-shadow: 0 6px 16px -10px
     color-mix(in srgb, var(--accent) 60%, transparent);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Survol de la carte : l'icône se remplit de rose et pivote un peu */
+@media (hover: hover) {
+  .service-card:hover .service-card__icon {
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: rotate(-8deg) scale(1.06);
+  }
 }
 
 /* « Agents immobiliers, architectes… » */
@@ -1115,6 +1167,14 @@ a.button--primary:hover{
 
 .video-card__body h3 {
   font-size: 1.02rem;
+  transition: color 0.3s ease;
+}
+
+/* Survol de la carte : le titre passe en rose */
+@media (hover: hover) {
+  .video-card:hover h3 {
+    color: var(--accent);
+  }
 }
 
 /* Sur téléphone : deux colonnes, sinon chaque vidéo verticale
@@ -1136,8 +1196,601 @@ a.button--primary:hover{
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   10. SECTIONS À ÉCRIRE
-   Méthode, Cadre réglementaire, Zone d'intervention, FAQ, Contact.
+   10. SECTION « MÉTHODE » — chemin en zigzag
+   Les étapes alternent à gauche et à droite. Chaque étape trace le
+   bout de sentier (pointillés dorés) qui la relie à la suivante : un
+   coude arrondi qui part du côté de la carte et descend sur la suivante.
+   Les numéros (01, 02…) viennent d'un compteur CSS, pas du HTML.
+
+   Réglages (nombres sans unité, en % de la largeur de la frise) :
+     --card  largeur d'une carte
+     --reach longueur horizontale du coude, depuis le bord de la carte
+   ═══════════════════════════════════════════════════════════════════ */
+.timeline {
+  --card: 46;          /* carte = 46 % de la largeur */
+  --reach: 31;         /* le coude arrive au centre de la carte suivante */
+  --gap: 0px;          /* espace vertical entre deux cartes */
+  --overlap: 40px;     /* chevauchement vertical (cartes en quinconce) */
+  --path: 3px dashed var(--accent-2);
+  --path-radius: 28px;
+
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* Une étape = une carte, alternativement à gauche puis à droite */
+.timeline__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: calc(var(--card) * 1%);
+  padding: 34px clamp(18px, 2vw, 26px) clamp(18px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  counter-increment: step;
+}
+
+.timeline__step + .timeline__step {
+  margin-top: calc(var(--gap) - var(--overlap));
+}
+
+.timeline__step:nth-child(even) {
+  align-self: flex-end;
+}
+
+/* Le rond numéroté, à cheval sur le haut de la carte */
+.timeline__step::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: -22px;
+  left: clamp(18px, 2vw, 26px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--accent);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Dernière étape (les livrables) : rond plein pour marquer l'arrivée */
+.timeline__step:last-child::before {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Survol d'une étape : son numéro se remplit et grossit légèrement */
+@media (hover: hover) {
+  .timeline__step:hover::before {
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: scale(1.12);
+  }
+}
+
+/* Le bout de sentier vers l'étape suivante.
+   Carte de gauche : part du bord droit, tourne vers le bas.
+   Carte de droite : part du bord gauche, tourne vers le bas. */
+.timeline__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  bottom: calc(var(--overlap) - var(--gap));
+  width: calc(100% * var(--reach) / var(--card));
+  border-top: var(--path);
+}
+
+.timeline__step:nth-child(odd):not(:last-child)::after {
+  left: 100%;
+  border-right: var(--path);
+  border-top-right-radius: var(--path-radius);
+}
+
+.timeline__step:nth-child(even):not(:last-child)::after {
+  right: 100%;
+  border-left: var(--path);
+  border-top-left-radius: var(--path-radius);
+}
+
+/* Le texte de la carte */
+.timeline__title {
+  font-size: 1.08rem;
+}
+
+.timeline__step p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── Tablette et mobile : cartes plus larges, le sentier serpente
+      dans la marge qui reste de chaque côté ───────────────────────── */
+@media (max-width: 900px) {
+  .timeline {
+    --card: 88;        /* carte = 88 % de la largeur */
+    --reach: 6;        /* le coude descend dans la marge de 12 % */
+    --gap: 44px;
+    --overlap: 0px;
+    --path-radius: 18px;
+  }
+
+  /* Le sentier arrive sur le côté gauche des cartes impaires :
+     on décale leur numéro à droite pour qu'il ne soit pas dessus. */
+  .timeline__step:nth-child(odd)::before {
+    right: clamp(18px, 2vw, 26px);
+    left: auto;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   10 ter. SECTION « CONTACT » — formulaire + coordonnées
+   Le formulaire à gauche, la carte de coordonnées à droite ;
+   les deux s'empilent sous 900 px.
+   Classes d'état prévues pour le JS (bloc 6 de script.js) :
+     .form-field.is-invalid       champ mal rempli (bordure rouge)
+     .contact-form__status.is-error / .is-success   message global
+   ═══════════════════════════════════════════════════════════════════ */
+.contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+@media (max-width: 900px) {
+  .contact__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Le formulaire ───────────────────────────────────────────────── */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(20px, 3.5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 24px 60px -40px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Deux champs côte à côte, l'un sous l'autre sur mobile */
+.contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .contact-form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Un champ : libellé au-dessus, zone de saisie dessous ────────── */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-field label,
+.form-field legend {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-field__required {
+  color: var(--accent);
+}
+
+.form-field__optional {
+  margin-left: 4px;
+  font-weight: 400;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;          /* cible tactile confortable */
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-field textarea {
+  min-height: 140px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 75%, transparent);
+}
+
+/* Flèche personnalisée de la liste déroulante */
+.form-field select {
+  padding-right: 42px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-position:
+    right 20px center,
+    right 15px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+  border-color: var(--muted);
+}
+
+/* Champ actif : bordure rose + halo, fond blanc */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* Champ mal rempli (classe ajoutée par le JS) */
+.form-field.is-invalid input,
+.form-field.is-invalid select,
+.form-field.is-invalid textarea {
+  border-color: var(--error);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--error) 12%, transparent);
+}
+
+.form-field.is-invalid label {
+  color: var(--error);
+}
+
+/* ── Choix « professionnel / particulier » en pastilles ──────────── */
+.form-choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-choice legend {
+  margin-bottom: 7px;
+  padding: 0;
+}
+
+.form-choice__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Le vrai bouton radio est masqué visuellement, mais reste
+   accessible au clavier et aux lecteurs d'écran. */
+.form-choice__options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.form-choice__options label {
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.form-choice__options label:hover {
+  border-color: var(--accent);
+}
+
+.form-choice__options input:checked + label {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.form-choice__options input:focus-visible + label {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Case de consentement RGPD ───────────────────────────────────── */
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.form-consent input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.form-consent label {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.form-consent a {
+  color: var(--accent);
+}
+
+.form-consent.is-invalid {
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+/* ── Bas du formulaire : mention + bouton d'envoi ────────────────── */
+.contact-form__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.contact-form__legend {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.contact-form__legend span {
+  color: var(--accent);
+}
+
+.contact-form__submit {
+  padding: 14px 26px;
+  font-size: 0.95rem;
+}
+
+.contact-form__submit svg {
+  transition: transform 0.2s ease;
+}
+
+.contact-form__submit:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+  .contact-form__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+
+/* ── Message global (erreur ou confirmation), rempli par le JS ───── */
+.contact-form__status {
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface-2);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.contact-form__status.is-error {
+  border-left-color: var(--error);
+  background: color-mix(in srgb, var(--error) 8%, var(--surface));
+}
+
+.contact-form__status.is-success {
+  border-left-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, var(--surface));
+}
+
+/* ── Carte de coordonnées ────────────────────────────────────────── */
+.contact-info {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    155deg,
+    var(--deep) 0%,
+    color-mix(in srgb, var(--accent-soft) 80%, var(--deep)) 100%
+  );
+}
+
+/* Cercle décoratif dans le coin en bas à droite */
+.contact-info::before {
+  content: "";
+  position: absolute;
+  right: -80px;
+  bottom: -80px;
+  width: 200px;
+  height: 200px;
+  border: 2px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact-info__title {
+  font-size: 1.25rem;
+}
+
+.contact-info__intro {
+  margin-top: 8px;
+  font-size: 0.97rem;
+  color: var(--ink-2);
+}
+
+.contact-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-info__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-info__list li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.contact-info__icon {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.contact-info__label {
+  flex-basis: 100%;
+  font-family: var(--font-heading);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-info__value {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.contact-info__value:hover {
+  color: var(--accent);
+}
+
+/* Bouton « Copier » à côté de l'adresse e-mail */
+.copy-button {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.copy-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Trois engagements en bas de la carte */
+.contact-info__promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  list-style: none;
+}
+
+.contact-info__promises li {
+  padding: 5px 12px 5px 26px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  position: relative;
+}
+
+/* Petite coche devant chaque engagement */
+.contact-info__promises li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  width: 7px;
+  height: 4px;
+  border-bottom: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  transform: translateY(-70%) rotate(-45deg);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   10 bis. SECTIONS À ÉCRIRE
+   Cadre réglementaire, Zone d'intervention, FAQ.
    Réutilise les classes des blocs 3 et 4 : .container, .section-header,
    .section-label, .grid, .card, .tag, .button…
    Les couleurs passent TOUJOURS par les variables du bloc 1.

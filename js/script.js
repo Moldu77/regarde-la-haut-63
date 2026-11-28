@@ -84,21 +84,7 @@
          requestAnimationFrame pour ne travailler qu'une fois par image.
      ─────────────────────────────────────────────────────────────── */
 
-  /* ───────────────────────────────────────────────────────────────
-     3. DÉFILEMENT DOUX SUR LES ANCRES — À ÉCRIRE
-     Objectif : un clic sur <a href="#prestations"> fait défiler en douceur
-     au lieu de sauter.
-
-     Indices :
-       · document.querySelectorAll('a[href^="#"]') sélectionne les liens
-         dont le href COMMENCE par # ;
-       · récupère l'id avec getAttribute("href").slice(1), puis
-         document.getElementById ;
-       · si la cible n'existe pas, ne fais rien (laisse le lien agir) ;
-       · sinon e.preventDefault() puis window.scrollTo({ top, behavior }) ;
-       · pour le top : t.getBoundingClientRect().top + window.pageYOffset
-         moins ~70 px, sinon le header collant recouvre le titre.
-     ─────────────────────────────────────────────────────────────── */
+ 
 
   /* ───────────────────────────────────────────────────────────────
      4. FILTRES DES RÉALISATIONS — À ÉCRIRE
