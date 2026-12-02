@@ -2104,11 +2104,22 @@ a.contact-info__value:hover {
   color: var(--on-deep);
 }
 
-/* Lien Instagram : l'icône grossit légèrement au survol */
-.site-footer__social {
-  display: inline-block;
-  gap:10px;
+/* Réseaux sociaux : titre, puis icônes côte à côte */
+.site-footer__socials-title {
   margin-top: 14px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+}
+
+.site-footer__socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Chaque icône grossit légèrement au survol */
+.site-footer__social {
+  display: block;
   transition: transform 0.2s ease;
 }
 
