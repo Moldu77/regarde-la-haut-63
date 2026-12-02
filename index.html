@@ -4,8 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicons/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="img/favicons/favicon-192.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="img/favicons/favicon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="img/favicons/favicon-192.png"
+    />
     <link rel="apple-touch-icon" href="img/favicons/apple-touch-icon.png" />
     <title>Vidéo par drone à Thiers (63) — Regarde là haut</title>
     <meta
@@ -49,7 +59,7 @@
             "latitude": 45.8557,
             "longitude": 3.5486
           },
-          "geoRadius": "40000"
+          "geoRadius": "25000"
         },
         "address": {
           "@type": "PostalAddress",
@@ -67,7 +77,13 @@
     <header class="site-header" id="site-header">
       <div class="container site-header__inner">
         <a class="logo" href="index.html">
-          <img class="logo__icon" src="img/logo/logo-drone.webp" alt="" width="252" height="96" />
+          <img
+            class="logo__icon"
+            src="img/logo/logo-drone.webp"
+            alt=""
+            width="252"
+            height="96"
+          />
           <span class="logo__text"
             >Regarde là haut 63<small>Photos et vidéos par drone</small></span
           >
@@ -105,8 +121,8 @@
           >
           <h1>Votre territoire vu d'un angle que personne n'a encore filmé.</h1>
           <p class="intro-text">
-            Captation vidéo et photo par drone pour les particuliers et les
-            entreprises du bassin thiernois. Tournage, montage et livraison par
+            Captation vidéo et photo par drone et au sol pour les particuliers
+            et les entreprises du bassin thiernois. Tournage, montage et livraison par
             une télépilote déclarée DGAC, assurée et basée sur place.
           </p>
           <div class="hero__actions">
@@ -126,7 +142,7 @@
             </div>
             <div>
               <dt>Rayon sans frais</dt>
-              <dd class="tabular-nums">40 km <span>autour de Thiers</span></dd>
+              <dd class="tabular-nums">25 km <span>autour de Thiers</span></dd>
             </div>
             <div>
               <dt>Plafond réglementaire</dt>
@@ -144,12 +160,16 @@
 
       <!-- ═══════════ QUI SUIS-JE ═══════════ -->
       <section id="qui-suis-je" class="about">
-        <div class="container about__layout">
+        <div class="container">
           <div class="about__text">
             <span class="section-label">QUI SUIS-JE</span>
             <h2>Une télépilote d'ici, pour filmer votre territoire.</h2>
 
-            <p class="intro-text">Je m'appelle Elodie</p>
+            <p class="intro-text">
+              Je m'appelle Elodie, télépilote indépendante. Mon objectif&nbsp;:
+              donner à votre projet, personnel ou professionnel, l'image qu'il
+              mérite.
+            </p>
 
             <p>
               Basée dans le Puy-de-Dôme, j'interviens pour les particuliers
@@ -207,7 +227,7 @@
             </p>
           </div>
 
-          <div class="grid grid--2-cols services__grid">
+          <div class="services__grid">
             <!-- ── Événementiel ── -->
             <article class="card service-card">
               <header class="service-card__header">
@@ -521,7 +541,7 @@
           <div class="services__footer">
             <p>
               * Frais de déplacement inclus dans un rayon de 25&nbsp;km autour
-              de Clermont-Ferrand. Au-delà : 0,50&nbsp;€/km.
+              de Thiers. Au-delà : 0,50&nbsp;€/km.
             </p>
             <a class="button button--primary" href="#contact"
               >Demander un devis gratuit</a
@@ -541,12 +561,13 @@
               vidéo pour la regarder en entier.
             </p>
           </div>
+          <div class="portofolio_filter"></div>
 
           <!-- Titres à compléter avec la cliente : remplacer chaque
                « Titre à compléter » (le h3 sert aussi de nom accessible
                à la vidéo via aria-labelledby). -->
           <div class="portfolio__grid">
-            <article class="card video-card">
+            <article class="card video-card" data-label="evenement">
               <div class="video-card__media">
                 <video
                   controls
@@ -567,7 +588,7 @@
               </div>
             </article>
 
-            <article class="card video-card">
+            <article class="card video-card" data-label="patrimoine">
               <div class="video-card__media">
                 <video
                   controls
@@ -585,7 +606,7 @@
               </div>
             </article>
 
-            <article class="card video-card">
+            <article class="card video-card" data-label="particulier">
               <div class="video-card__media">
                 <video
                   controls
@@ -603,7 +624,7 @@
               </div>
             </article>
 
-            <article class="card video-card">
+            <article class="card video-card" data-label="professionnel">
               <div class="video-card__media">
                 <video
                   controls
@@ -621,7 +642,7 @@
               </div>
             </article>
 
-            <article class="card video-card">
+            <article class="card video-card" data-label="particulier">
               <div class="video-card__media video-card__media--contain">
                 <video
                   controls
@@ -639,7 +660,7 @@
               </div>
             </article>
 
-            <article class="card video-card">
+            <article class="card video-card" data-label="professionnel">
               <div class="video-card__media video-card__media--contain">
                 <video
                   controls
@@ -689,8 +710,8 @@
             <li class="timeline__step">
               <h3 class="timeline__title">Je prépare le vol</h3>
               <p>
-                J'étudie la zone, je vérifie les contraintes aéronautiques et
-                je gère les protocoles de vol, y compris avec l'aéroport de
+                J'étudie la zone, je vérifie les contraintes aéronautiques et je
+                gère les protocoles de vol, y compris avec l'aéroport de
                 Clermont-Ferrand Auvergne si besoin. Vous recevez un devis
                 détaillé.
               </p>
@@ -701,9 +722,8 @@
               <h3 class="timeline__title">Le jour du tournage</h3>
               <p>
                 Prises de vues photo et vidéo en 4K avec des micro-drones de
-                moins de 250&nbsp;g, discrets et presque inaudibles. Si la
-                météo empêche de voler en sécurité, le vol est reporté sans
-                frais.
+                moins de 250&nbsp;g, discrets et presque inaudibles. Si la météo
+                empêche de voler en sécurité, le vol est reporté sans frais.
               </p>
               <span class="tag">Report météo sans frais</span>
             </li>
@@ -711,9 +731,9 @@
             <li class="timeline__step">
               <h3 class="timeline__title">Vous recevez vos images</h3>
               <p>
-                Tri, retouche et montage selon la formule choisie, puis envoi
-                de vos fichiers par un lien de téléchargement sécurisé, prêts
-                pour le web ou l'impression.
+                Tri, retouche et montage selon la formule choisie, puis envoi de
+                vos fichiers par un lien de téléchargement sécurisé, prêts pour
+                le web ou l'impression.
               </p>
               <span class="tag">De 24&nbsp;h à 5 jours ouvrés</span>
             </li>
@@ -721,42 +741,305 @@
         </div>
       </section>
 
-      <!-- ═══════════ CONFORMITÉ — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
+      <!-- ═══════════ CADRE RÉGLEMENTAIRE ═══════════ -->
       <section id="cadre-reglementaire">
         <div class="container">
           <div class="section-header">
             <span class="section-label">CADRE RÉGLEMENTAIRE</span>
-            <h2>Titre à écrire</h2>
-            <p class="intro-text">Chapô à écrire.</p>
+            <h2>Des vols en règle, en toute sérénité.</h2>
+            <p class="intro-text">
+              Faire voler un drone pour un client, ça s'encadre. Voici ce que je
+              respecte à chaque mission, pour que vous n'ayez à vous soucier de
+              rien.
+            </p>
           </div>
 
-          <!-- contenu de la section -->
+          <ul class="rules__list">
+            <li class="rules__item">
+              <h3 class="rules__title">Une télépilote en règle</h3>
+              <p>
+                Exploitante enregistrée sur AlphaTango, le portail de la DGAC,
+                formée A1/A3 et assurée en responsabilité civile.
+              </p>
+            </li>
+            <li class="rules__item">
+              <h3 class="rules__title">Des vols en catégorie ouverte</h3>
+              <p>
+                Des drones de moins de 250&nbsp;g, 120&nbsp;m de hauteur au
+                maximum, toujours à vue et jamais au-dessus d'un rassemblement
+                de personnes.
+              </p>
+            </li>
+            <li class="rules__item">
+              <h3 class="rules__title">Une zone vérifiée avant chaque vol</h3>
+              <p>
+                Je consulte la carte officielle des restrictions et je demande
+                les autorisations nécessaires&nbsp;: abords d'aéroport, sites
+                protégés, espaces réglementés.
+              </p>
+            </li>
+            <li class="rules__item">
+              <h3 class="rules__title">Votre vie privée respectée</h3>
+              <p>
+                Pas de personne reconnaissable filmée sans son accord, et des
+                prises de vue qui respectent l'intimité des voisins.
+              </p>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <!-- ═══════════ ZONE — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
+      <!-- ═══════════ ZONE D'INTERVENTION ═══════════ -->
       <section id="zone-intervention">
         <div class="container">
           <div class="section-header">
             <span class="section-label">ZONE D'INTERVENTION</span>
-            <h2>Titre à écrire</h2>
-            <p class="intro-text">Chapô à écrire.</p>
+            <h2>Au-dessus de chez vous, dans tout le Puy-de-Dôme.</h2>
+            <p class="intro-text">
+              Basée à Thiers, je me déplace chez les particuliers comme chez les
+              professionnels, du bassin thiernois au Livradois-Forez et jusqu'à
+              la plaine de la Limagne.
+            </p>
           </div>
 
-          <!-- contenu de la section -->
+          <div class="zone__layout">
+            <div class="zone__text">
+              <h3 class="zone__title">
+                Déplacement inclus dans un rayon de 25&nbsp;km
+              </h3>
+              <p>
+                Autour de Thiers, le déplacement est compris dans le prix.
+                Au-delà, je viens aussi&nbsp;: les kilomètres supplémentaires
+                sont comptés 0,50&nbsp;€/km et indiqués clairement dans le
+                devis.
+              </p>
+
+              <p class="zone__towns-label">Par exemple, sans frais à&nbsp;:</p>
+              <ul class="zone__towns">
+                <li class="tag">Thiers</li>
+                <li class="tag">Courpière</li>
+                <li class="tag">Lezoux</li>
+                <li class="tag">Puy-Guillaume</li>
+                <li class="tag">Celles-sur-Durolle</li>
+                <li class="tag">Maringues</li>
+                <li class="tag">Billom</li>
+                <li class="tag">Pont-du-Château</li>
+              </ul>
+
+              <p class="zone__towns-label">Et sur devis, plus loin&nbsp;:</p>
+              <ul class="zone__towns">
+                <li class="tag tag--far">Clermont-Ferrand</li>
+                <li class="tag tag--far">Vichy</li>
+                <li class="tag tag--far">Ambert</li>
+              </ul>
+
+              <p class="zone__note">
+                Près de l'aéroport de Clermont-Ferrand Auvergne ou d'une autre
+                zone sensible&nbsp;? Certains vols demandent une autorisation
+                préalable&nbsp;: je m'occupe des démarches, vous n'avez rien à
+                faire.
+              </p>
+
+              <a class="button button--primary" href="#contact"
+                >Vérifier ma commune</a
+              >
+            </div>
+
+            <!-- Carte schématique : positions réelles des communes,
+                 échelle 4 px = 1 km, Thiers au centre. -->
+            <figure class="zone__map">
+              <svg
+                viewBox="0 0 400 350"
+                role="img"
+                aria-labelledby="zone-map-title"
+              >
+                <title id="zone-map-title">
+                  Carte schématique : rayon de 25 km sans frais autour de
+                  Thiers, avec Courpière, Lezoux, Puy-Guillaume,
+                  Celles-sur-Durolle, Maringues et Billom à l'intérieur ;
+                  Clermont-Ferrand, Vichy et Ambert au-delà.
+                </title>
+
+                <circle class="zone__ring-far" cx="200" cy="180" r="150" />
+                <circle class="zone__ring" cx="200" cy="180" r="100" />
+
+                <g class="zone__town">
+                  <circle cx="178" cy="133" r="4" />
+                  <text x="186" y="129">Puy-Guillaume</text>
+                </g>
+                <g class="zone__town">
+                  <circle cx="133" cy="151" r="4" />
+                  <text x="125" y="147" text-anchor="end">Maringues</text>
+                </g>
+                <g class="zone__town">
+                  <circle cx="148" cy="193" r="4" />
+                  <text x="140" y="190" text-anchor="end">Lezoux</text>
+                </g>
+                <g class="zone__town">
+                  <circle cx="228" cy="179" r="4" />
+                  <text x="236" y="183">Celles-sur-Durolle</text>
+                </g>
+                <g class="zone__town">
+                  <circle cx="198" cy="225" r="4" />
+                  <text x="206" y="229">Courpière</text>
+                </g>
+                <g class="zone__town">
+                  <circle cx="135" cy="240" r="4" />
+                  <text x="143" y="252">Billom</text>
+                </g>
+                <g class="zone__town zone__town--far">
+                  <circle cx="57" cy="215" r="4" />
+                  <text x="57" y="238" text-anchor="middle">
+                    Clermont-Ferrand
+                  </text>
+                </g>
+                <g class="zone__town zone__town--far">
+                  <circle cx="162" cy="60" r="4" />
+                  <text x="154" y="56" text-anchor="end">Vichy</text>
+                </g>
+                <g class="zone__town zone__town--far">
+                  <circle cx="260" cy="316" r="4" />
+                  <text x="268" y="320">Ambert</text>
+                </g>
+
+                <g class="zone__base">
+                  <circle cx="200" cy="180" r="7" />
+                  <text x="200" y="166" text-anchor="middle">Thiers</text>
+                </g>
+
+                <text
+                  class="zone__ring-label"
+                  x="200"
+                  y="110"
+                  text-anchor="middle"
+                >
+                  25 km · sans frais
+                </text>
+                <text
+                  class="zone__ring-label zone__ring-label--far"
+                  x="200"
+                  y="22"
+                  text-anchor="middle"
+                >
+                  au-delà · 0,50 €/km
+                </text>
+              </svg>
+              <figcaption>Carte schématique, échelle approximative.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <!-- ═══════════ FAQ — À ÉCRIRE (voir GUIDE.md) ═══════════ -->
+      <!-- ═══════════ FAQ ═══════════ -->
       <section id="faq">
         <div class="container">
           <div class="section-header">
             <span class="section-label">FAQ</span>
-            <h2>Titre à écrire</h2>
-            <p class="intro-text">Chapô à écrire.</p>
+            <h2>Vos questions, mes réponses.</h2>
+            <p class="intro-text">
+              Les questions que l'on me pose le plus souvent avant un premier
+              vol.
+            </p>
           </div>
 
-          <!-- contenu de la section -->
+          <div class="faq__list">
+            <details class="faq__item">
+              <summary class="faq__question">
+                Faut-il une autorisation pour faire voler un drone chez moi ?
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  C'est moi qui m'en occupe. Je suis déclarée, enregistrée sur
+                  AlphaTango et formée A1/A3. Avant chaque vol, je vérifie les
+                  restrictions de la zone et je fais les démarches nécessaires,
+                  y compris auprès de l'aéroport de Clermont-Ferrand Auvergne si
+                  besoin. Vous n'avez rien à faire.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__question">
+                Que se passe-t-il s'il pleut ou s'il y a trop de vent ?
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  La sécurité passe avant tout : si la météo ne permet pas de
+                  voler dans de bonnes conditions, on choisit ensemble une
+                  nouvelle date. Le report est sans frais.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__question">
+                Combien coûte une prestation ?
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  Les prestations démarrent à 150&nbsp;€. Chaque projet est
+                  différent : je vous envoie un devis gratuit et sans
+                  engagement. Le déplacement est inclus dans un rayon de
+                  25&nbsp;km autour de Thiers, puis compté 0,50&nbsp;€/km
+                  au-delà.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__question">
+                En combien de temps je reçois mes images ?
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  De 24&nbsp;h à 5 jours ouvrés selon la formule choisie. Les
+                  fichiers vous sont envoyés par un lien de téléchargement
+                  sécurisé, prêts pour le web ou l'impression.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__question">
+                Le drone fait-il du bruit ? Est-ce que ça dérange ?
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  Je vole avec deux micro-drones de moins de 250&nbsp;g,
+                  discrets et presque inaudibles. Ils conviennent aussi bien à
+                  un mariage qu'à un chantier ou à un site patrimonial.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__question">
+                Faites-vous aussi des photos et vidéos sans drone ?
+              </summary>
+              <div class="faq__answer">
+                <p>
+                  Oui. Je réalise aussi des prises de vues photo et vidéo au
+                  sol, seules ou en complément des images aériennes&nbsp;:
+                  portraits, détails d'un bien, ambiance d'un événement…
+                </p>
+              </div>
+            </details>
+
+            <details class="faq__item">
+              <summary class="faq__question">Êtes-vous assurée ?</summary>
+              <div class="faq__answer">
+                <p>
+                  Oui, je suis couverte par une assurance responsabilité civile
+                  pour mes activités de prise de vue par drone.
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <p class="faq__more">
+            Une autre question ?
+            <a href="#contact">Écrivez-moi, je vous réponds rapidement.</a>
+          </p>
         </div>
       </section>
 
@@ -773,41 +1056,87 @@
           </div>
 
           <div class="contact__layout">
-            <!-- ── Formulaire ──
-                 novalidate : c'est le JS (bloc 6 de script.js) qui vérifie
-                 les champs et affiche les messages, pas le navigateur. -->
-            <form class="contact-form" id="contact-form" novalidate>
+            <form class="contact-form" id="contact-form" method="post">
               <div class="contact-form__row">
                 <div class="form-field">
-                  <label for="contact-name">Nom et prénom <span class="form-field__required" aria-hidden="true">*</span></label>
-                  <input type="text" id="contact-name" name="name" autocomplete="name" required />
+                  <label for="contact-name"
+                    >Nom et prénom
+                    <span class="form-field__required" aria-hidden="true"
+                      >*</span
+                    ></label
+                  >
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
                 </div>
 
                 <div class="form-field">
-                  <label for="contact-email">E-mail <span class="form-field__required" aria-hidden="true">*</span></label>
-                  <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" required />
+                  <label for="contact-email"
+                    >E-mail
+                    <span class="form-field__required" aria-hidden="true"
+                      >*</span
+                    ></label
+                  >
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                  />
                 </div>
               </div>
 
               <div class="contact-form__row">
                 <div class="form-field">
-                  <label for="contact-phone">Téléphone <span class="form-field__optional">facultatif</span></label>
-                  <input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" />
+                  <label for="contact-phone"
+                    >Téléphone
+                    <span class="form-field__optional">facultatif</span></label
+                  >
+                  <input
+                    type="tel"
+                    id="contact-phone"
+                    name="phone"
+                    autocomplete="tel"
+                    inputmode="tel"
+                  />
                 </div>
 
                 <div class="form-field">
                   <label for="contact-city">Commune du tournage</label>
-                  <input type="text" id="contact-city" name="city" autocomplete="address-level2" placeholder="Ex. : Thiers, Clermont-Ferrand…" />
+                  <input
+                    type="text"
+                    id="contact-city"
+                    name="city"
+                    autocomplete="address-level2"
+                    placeholder="Ex. : Thiers, Clermont-Ferrand…"
+                  />
                 </div>
               </div>
 
               <fieldset class="form-field form-choice">
                 <legend>Vous êtes</legend>
                 <div class="form-choice__options">
-                  <input type="radio" id="contact-type-pro" name="client-type" value="professionnel" checked />
+                  <input
+                    type="radio"
+                    id="contact-type-pro"
+                    name="client-type"
+                    value="professionnel"
+                    checked
+                  />
                   <label for="contact-type-pro">Un professionnel</label>
 
-                  <input type="radio" id="contact-type-perso" name="client-type" value="particulier" />
+                  <input
+                    type="radio"
+                    id="contact-type-perso"
+                    name="client-type"
+                    value="particulier"
+                  />
                   <label for="contact-type-perso">Un particulier</label>
                 </div>
               </fieldset>
@@ -828,39 +1157,79 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="contact-date">Date souhaitée <span class="form-field__optional">facultatif</span></label>
+                  <label for="contact-date"
+                    >Date souhaitée
+                    <span class="form-field__optional">facultatif</span></label
+                  >
                   <input type="date" id="contact-date" name="date" />
                 </div>
               </div>
 
               <div class="form-field">
-                <label for="contact-message">Votre projet <span class="form-field__required" aria-hidden="true">*</span></label>
-                <textarea id="contact-message" name="message" rows="5" required placeholder="Ce que vous voulez filmer ou photographier, l'usage prévu des images, vos contraintes…"></textarea>
+                <label for="contact-message"
+                  >Votre projet
+                  <span class="form-field__required" aria-hidden="true"
+                    >*</span
+                  ></label
+                >
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Ce que vous voulez filmer ou photographier, l'usage prévu des images, vos contraintes…"
+                ></textarea>
               </div>
 
               <div class="form-consent">
-                <input type="checkbox" id="contact-consent" name="consent" required />
+                <input
+                  type="checkbox"
+                  id="contact-consent"
+                  name="consent"
+                  required
+                />
                 <label for="contact-consent">
                   J'accepte que mes informations soient utilisées pour répondre
                   à ma demande, conformément à la
-                  <a href="politique-confidentialite.html">politique de confidentialité</a>.
+                  <a href="politique-confidentialite.html"
+                    >politique de confidentialité</a
+                  >.
                   <span class="form-field__required" aria-hidden="true">*</span>
                 </label>
               </div>
 
               <div class="contact-form__footer">
-                <p class="contact-form__legend"><span aria-hidden="true">*</span> Champs obligatoires</p>
-                <button type="submit" class="button button--primary contact-form__submit">
+                <p class="contact-form__legend">
+                  <span aria-hidden="true">*</span> Champs obligatoires
+                </p>
+                <button
+                  type="submit"
+                  class="button button--primary contact-form__submit"
+                >
                   Envoyer ma demande
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
                 </button>
               </div>
 
-              <!-- Message d'erreur ou de confirmation, rempli par le JS.
-                   aria-live : un lecteur d'écran l'annonce dès qu'il change. -->
-              <p class="contact-form__status" id="contact-status" role="status" aria-live="polite" hidden></p>
+              <p
+                class="contact-form__status"
+                id="contact-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
             </form>
 
             <!-- ── Coordonnées ── -->
@@ -873,49 +1242,103 @@
 
               <ul class="contact-info__list">
                 <li>
-                  <svg class="contact-info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                  <svg
+                    class="contact-info__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+                    />
                   </svg>
                   <div>
                     <span class="contact-info__label">Téléphone</span>
-                    <a class="contact-info__value" href="tel:+33638906287">06 38 90 62 87</a>
+                    <a class="contact-info__value" href="tel:+33638906287"
+                      >06 38 90 62 87</a
+                    >
                   </div>
                 </li>
 
                 <li>
-                  <svg class="contact-info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg
+                    class="contact-info__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="m3 7 9 6 9-6" />
                   </svg>
                   <div>
                     <span class="contact-info__label">E-mail</span>
                     <!-- Adresse en texte sélectionnable + bouton Copier
-                         (bloc 7 de script.js), car mailto: ne marche pas
+                         (bloc 4 de script.js), car mailto: ne marche pas
                          sur tous les ordinateurs. -->
-                    <span class="contact-info__value" id="contact-email-address">regardelahaut63@gmail.com</span>
-                    <button type="button" class="copy-button" data-copy="regardelahaut63@gmail.com">Copier</button>
+                    <span class="contact-info__value" id="contact-email-address"
+                      >regardelahaut63@gmail.com</span
+                    >
+                    <button
+                      type="button"
+                      class="copy-button"
+                      data-copy="regardelahaut63@gmail.com"
+                    >
+                      Copier
+                    </button>
                   </div>
                 </li>
 
                 <li>
-                  <svg class="contact-info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg
+                    class="contact-info__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
                     <circle cx="12" cy="12" r="9" />
                     <path d="M12 7v5l3 2" />
                   </svg>
                   <div>
                     <span class="contact-info__label">Disponibilités</span>
-                    <span class="contact-info__value">Du lundi au samedi, 8 h – 19 h</span>
+                    <span class="contact-info__value"
+                      >Du lundi au samedi, 8 h – 19 h</span
+                    >
                   </div>
                 </li>
 
                 <li>
-                  <svg class="contact-info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                  <svg
+                    class="contact-info__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"
+                    />
                     <circle cx="12" cy="9.5" r="2.5" />
                   </svg>
                   <div>
                     <span class="contact-info__label">Zone d'intervention</span>
-                    <span class="contact-info__value">Puy-de-Dôme et alentours</span>
+                    <span class="contact-info__value"
+                      >Puy-de-Dôme et alentours</span
+                    >
                   </div>
                 </li>
               </ul>
@@ -949,10 +1372,20 @@
                 font-size: 0.82rem;
               "
             >
-              regardelahaut63@gmail.com<br /><span class="placeholder"
+              regardelahaut63@gmail.com<br /><span style="color: black"
                 >06 38 90 62 87</span
               >
             </p>
+            
+            <p>reseaux sociaux :</p>
+            <a
+              class="site-footer__social"
+              href="https://www.instagram.com/rega.rdelahaut/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram de Regarde là haut 63 (nouvel onglet)"
+              ><img src="img/icons/instagram.svg" alt="" width="28" height="28"
+            /></a>
           </div>
           <div>
             <h4>Prestations</h4>
@@ -980,8 +1413,8 @@
         </div>
         <div class="site-footer__bottom">
           <span
-            >© 2026 Regarde là haut 63 — <span class="placeholder"></span
-          ></span>
+            >© 2026 Regarde là haut 63 <img src="img\favicons\favicon-32.png" />
+          </span>
           <span>Thiers · Puy-de-Dôme · Auvergne-Rhône-Alpes</span>
         </div>
       </div>

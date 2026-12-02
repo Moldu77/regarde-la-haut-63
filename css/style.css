@@ -12,7 +12,9 @@
      7.  Section « Qui suis-je »
      8.  Section « Prestations »
      9.  Section « Réalisations »
-     10. Sections à écrire (Méthode, Cadre réglementaire, Zone, FAQ, Contact)
+     10. Section « Méthode »
+     10 bis. Cadre réglementaire, Zone d'intervention, FAQ
+     10 ter. Section « Contact »
      11. Pied de page
      12. Pages légales et 404
 
@@ -58,15 +60,7 @@
 
   /* États */
   --ok: #2f6b4f;
-  --warn: #9a6a10;
-  --error: #b3261e;           /* champ de formulaire mal rempli */
-
-  /* Paysage (dessins SVG des crêtes) */
-  --sky-1: #fad9d1;
-  --sky-2: #fff7ee;
-  --ridge-far: #f3d2ce;
-  --ridge-mid: #e3acb3;
-  --ridge-near: #c98697;
+  --error: #b3261e; /* champ de formulaire mal rempli */
 
   /* Arrondis */
   --radius-sm: 4px;
@@ -98,13 +92,13 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
   font-optical-sizing: auto;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -114,8 +108,8 @@ h4 {
   margin: 0;
   font-family: var(--font-heading);
   line-height: 1.08;
-  letter-spacing: -0.02em;
   text-wrap: balance;
+  letter-spacing: -0.02em;
 }
 
 h1 {
@@ -158,9 +152,9 @@ textarea {
 
 /* Contour visible à la navigation clavier */
 :focus-visible {
+  border-radius: var(--radius-sm);
   outline: 2.5px solid var(--accent);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
 }
 
 /* L'attribut hidden doit toujours masquer, même si une classe
@@ -177,8 +171,8 @@ textarea {
 .container {
   width: 100%;
   max-width: var(--page-max-width);
-  margin-inline: auto;
   padding-inline: var(--page-gutter);
+  margin-inline: auto;
 }
 
 section {
@@ -196,14 +190,14 @@ section {
 /* Petit libellé rose en capitales au-dessus des titres, avec un filet */
 .section-label {
   display: flex;
-  align-items: center;
   gap: 0.6em;
+  align-items: center;
   font-family: var(--font-heading);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
 }
 
 .section-label::after {
@@ -227,20 +221,6 @@ section {
   font-variant-numeric: tabular-nums;
 }
 
-/* Grilles : les colonnes passent à la ligne toutes seules */
-.grid {
-  display: grid;
-  gap: clamp(14px, 2vw, 22px);
-}
-
-.grid--2-cols {
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-}
-
-.grid--3-cols {
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-}
-
 /* ═══════════════════════════════════════════════════════════════════
    4. COMPOSANTS RÉUTILISABLES
    ═══════════════════════════════════════════════════════════════════ */
@@ -248,18 +228,18 @@ section {
 /* ── Boutons ─────────────────────────────────────────────────────── */
 .button {
   display: inline-flex;
+  gap: 0.5em;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
   padding: 11px 20px;
-  border: 1px solid transparent;
-  border-radius: 999px;
   font-family: var(--font-heading);
   font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.005em;
   text-decoration: none;
+  letter-spacing: 0.005em;
   cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 999px;
   transition:
     transform 0.16s,
     background 0.18s,
@@ -269,9 +249,9 @@ section {
 
 /* Bouton principal : rose plein */
 .button--primary {
-  border-color: var(--accent);
-  background: var(--accent);
   color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .button--primary:hover {
@@ -282,9 +262,9 @@ section {
 /* Bouton secondaire : contour gris */
 .button--secondary,
 .button--outline {
-  border-color: var(--line-strong);
-  background: transparent;
   color: var(--ink);
+  background: transparent;
+  border-color: var(--line-strong);
 }
 
 .button--secondary:hover,
@@ -299,15 +279,15 @@ section {
   flex-direction: column;
   gap: 11px;
   padding: clamp(20px, 2.6vw, 28px);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
 }
 
 .card h3 {
   display: flex;
-  align-items: baseline;
   gap: 0.5em;
+  align-items: baseline;
 }
 
 .card p {
@@ -318,51 +298,51 @@ section {
 /* ── Étiquette arrondie (durée d'une vidéo…) ─────────────────────── */
 .tag {
   padding: 4.5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-2);
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
   color: var(--ink-2);
+  letter-spacing: 0.01em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
 }
 
 /* ── Pastille dorée en capitales (« Particuliers ») ─────────────── */
 .badge {
   padding: 4px 9px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-2);
   font-family: var(--font-heading);
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
   color: var(--on-accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  background: var(--accent-2);
+  border-radius: var(--radius-sm);
 }
 
 /* ── Texte provisoire à remplacer (encadré pointillé rose) ───────── */
 .placeholder {
   padding: 1px 7px;
-  border: 1px dashed var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
   font-family: var(--font-heading);
   font-size: 0.85em;
   font-weight: 600;
-  overflow-wrap: anywhere;
   color: var(--accent);
+  overflow-wrap: anywhere;
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-sm);
 }
 
 /* ── Encadré d'information avec filet rose à gauche ─────────────── */
 .info-box {
-  margin-bottom: 24px;
   padding: 16px 20px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--surface);
+  margin-bottom: 24px;
   font-size: 0.94rem;
   color: var(--ink-2);
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
 .info-box b {
@@ -418,9 +398,9 @@ section {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 60;
-  border-bottom: 1px solid transparent;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
   transition:
     border-color 0.25s,
     background 0.25s;
@@ -428,14 +408,14 @@ section {
 
 /* Ajoutée par le JS quand la page a défilé */
 .site-header.is-scrolled {
-  border-bottom-color: var(--line);
   background: color-mix(in srgb, var(--bg) 96%, transparent);
+  border-bottom-color: var(--line);
 }
 
 .site-header__inner {
   display: flex;
-  align-items: center;
   gap: 20px;
+  align-items: center;
   min-height: 64px;
 }
 
@@ -443,12 +423,12 @@ section {
 .logo {
   display: flex;
   flex: 0 0 auto;
-  align-items: center;
   gap: 10px;
+  align-items: center;
   text-decoration: none;
 }
 
-/* Le drone du logo (img/logo-drone.webp, fond transparent).
+/* Le drone du logo (img/logo/logo-drone.webp, fond transparent).
    On fixe la hauteur, la largeur suit les proportions de l'image. */
 .logo__icon {
   flex: 0 0 auto;
@@ -495,35 +475,35 @@ section {
   display: block;
   font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
 }
 
 /* ── Menu principal ──────────────────────────────────────────────── */
 .main-nav {
   display: flex;
-  align-items: center;
   gap: 4px;
+  align-items: center;
   margin-left: auto;
 }
 
 .main-nav a {
   padding: 8px 11px;
-  border-radius: var(--radius-sm);
   font-family: var(--font-heading);
   font-size: 0.84rem;
   font-weight: 500;
-  text-decoration: none;
   color: var(--ink-2);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
   transition:
     color 0.18s,
     background 0.18s;
 }
 
 .main-nav a:hover {
-  background: var(--surface-2);
   color: var(--ink);
+  background: var(--surface-2);
 }
 
 /* Le bouton « Demander un devis » garde son style de bouton */
@@ -531,28 +511,29 @@ section {
   color: var(--accent-soft);
 }
 
-a.button--primary:hover{
-  background-color: #bc3a69;
+/* … y compris au survol (sinon .main-nav a:hover lui met un fond clair) */
+.main-nav a.button--primary:hover {
+  background: var(--accent);
 }
 
 /* ── Bouton « burger » du menu mobile (3 traits) ─────────────────── */
 .menu-toggle {
   display: none;
-  margin-left: auto;
   padding: 9px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: none;
+  margin-left: auto;
   line-height: 0;
   cursor: pointer;
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
 }
 
 .menu-toggle span {
   display: block;
   width: 19px;
   height: 1.8px;
-  border-radius: 2px;
   background: var(--ink);
+  border-radius: 2px;
 }
 
 .menu-toggle span + span {
@@ -567,22 +548,22 @@ a.button--primary:hover{
     right: 0;
     left: 0;
     flex-direction: column;
-    align-items: stretch;
     gap: 0;
+    align-items: stretch;
     padding: 10px var(--page-gutter) 18px;
-    border-block: 1px solid var(--line);
     background: var(--surface);
+    border-block: 1px solid var(--line);
   }
 
   .main-nav a {
     padding: 12px 4px;
-    border-bottom: 1px solid var(--line);
     font-size: 0.95rem;
+    border-bottom: 1px solid var(--line);
   }
 
   .main-nav .button {
-    margin-top: 12px;
     padding: 11px 20px;
+    margin-top: 12px;
     border-bottom: 1px solid var(--accent);
   }
 
@@ -597,9 +578,9 @@ a.button--primary:hover{
 .hero {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  background: var(--deep);
   color: var(--on-deep);
+  background: var(--deep);
+  isolation: isolate;
 }
 
 /* Vidéo de fond : couvre toute la zone, derrière le texte.
@@ -607,8 +588,8 @@ a.button--primary:hover{
    réserve une boîte vide de 300 × 150 px). */
 .hero__video {
   position: absolute;
-  z-index: -1;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -632,16 +613,15 @@ a.button--primary:hover{
   font-size: clamp(0.6rem, 2.3vw, 0.72rem);
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  overflow-wrap: break-word;
   color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  overflow-wrap: break-word;
 }
 
 .hero h1 {
   max-width: 17ch;
   font-size: clamp(2.35rem, 5.8vw, 4.1rem);
-  color: var(--on-deep);
 }
 
 .hero .intro-text {
@@ -663,10 +643,10 @@ a.button--primary:hover{
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: clamp(44px, 7vw, 76px);
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--surface) 74%, transparent);
   backdrop-filter: blur(3px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
 }
 
 .hero__stats div {
@@ -684,9 +664,9 @@ a.button--primary:hover{
   font-family: var(--font-heading);
   font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
   color: var(--on-deep-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
 }
 
 .hero__stats dd {
@@ -694,7 +674,6 @@ a.button--primary:hover{
   font-family: var(--font-heading);
   font-size: 1.02rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
   color: var(--on-deep);
 }
 
@@ -728,74 +707,6 @@ a.button--primary:hover{
    7. SECTION « QUI SUIS-JE »
    ═══════════════════════════════════════════════════════════════════ */
 
-/* Une colonne par défaut ; deux colonnes seulement quand la photo
-   est présente dans le HTML. */
-.about__layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: clamp(32px, 6vw, 80px);
-}
-
-@media (min-width: 821px) {
-  .about__layout:has(.about__photo) {
-    grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
-  }
-}
-
-/* ── Photo, avec un cadre doré décalé derrière ───────────────────── */
-.about__photo {
-  position: relative;
-  isolation: isolate;
-  margin: 0;
-}
-
-.about__photo::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 18px -18px -18px 18px;
-  border: 2px solid var(--accent-2);
-  border-radius: var(--radius-lg);
-}
-
-.about__photo img,
-.about__photo-placeholder {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
-  object-fit: cover;
-}
-
-/* Silhouette « Photo à venir » */
-.about__photo-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px solid var(--line);
-  background: linear-gradient(160deg, var(--surface-2), var(--accent-soft));
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ridge-near);
-}
-
-.about__photo-placeholder svg {
-  width: 38%;
-}
-
-@media (max-width: 820px) {
-  .about__photo {
-    width: min(100% - 18px, 340px);
-    margin-inline: auto;
-  }
-}
-
 /* ── Texte ───────────────────────────────────────────────────────── */
 .about__text {
   display: flex;
@@ -808,14 +719,14 @@ a.button--primary:hover{
   color: var(--ink-2);
 }
 
-/* ── 4 atouts : 4 colonnes sur grand écran sans photo,
-      2 × 2 sur tablette (ou à côté de la photo), 1 sur mobile ────── */
+/* ── 4 atouts : 4 colonnes sur grand écran, 2 × 2 sur tablette,
+      1 sur mobile ─────────────────────────────────────────────────── */
 .about__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin: 6px 0 0;
   padding: 0;
+  margin: 6px 0 0;
   list-style: none;
 }
 
@@ -824,9 +735,9 @@ a.button--primary:hover{
   flex-direction: column;
   gap: 2px;
   padding: 12px 14px 12px 16px;
+  background: var(--surface);
   border-left: 2px solid var(--accent-2);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--surface);
 }
 
 .about__facts b {
@@ -842,7 +753,7 @@ a.button--primary:hover{
 }
 
 @media (min-width: 1024px) {
-  .about__layout:not(:has(.about__photo)) .about__facts {
+  .about__facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -872,8 +783,9 @@ a.button--primary:hover{
    Structure : .services__grid > .service-card > .offer (une par offre)
    ═══════════════════════════════════════════════════════════════════ */
 .services__grid {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  align-items: stretch;
+  gap: clamp(14px, 2vw, 22px);
 }
 
 /* ── Carte d'un métier : en-tête teinté, puis la liste des offres ── */
@@ -886,16 +798,16 @@ a.button--primary:hover{
 
 .service-card__header {
   display: flex;
-  align-items: center;
   gap: 16px;
-  margin-inline: calc(var(--card-padding) * -1);
+  align-items: center;
   padding: calc(var(--card-padding) * 0.9) var(--card-padding);
-  border-bottom: 2px solid var(--accent);
+  margin-inline: calc(var(--card-padding) * -1);
   background: linear-gradient(
     135deg,
     var(--surface-2) 0%,
     color-mix(in srgb, var(--accent-soft) 70%, var(--surface-2)) 100%
   );
+  border-bottom: 2px solid var(--accent);
 }
 
 .service-card__header h3 {
@@ -908,10 +820,10 @@ a.button--primary:hover{
   width: 50px;
   height: 50px;
   padding: 12px;
+  color: var(--accent);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--accent);
   box-shadow: 0 6px 16px -10px
     color-mix(in srgb, var(--accent) 60%, transparent);
   transition:
@@ -923,8 +835,8 @@ a.button--primary:hover{
 /* Survol de la carte : l'icône se remplit de rose et pivote un peu */
 @media (hover: hover) {
   .service-card:hover .service-card__icon {
-    background: var(--accent);
     color: var(--on-accent);
+    background: var(--accent);
     transform: rotate(-8deg) scale(1.06);
   }
 }
@@ -949,17 +861,17 @@ a.button--primary:hover{
 /* Encadré « tarif dégressif », calé en bas de la carte */
 .card .service-card__note {
   display: flex;
-  align-items: center;
   gap: 10px;
-  margin-top: auto;
+  align-items: center;
   padding: 11px 14px;
-  border-left: 3px solid var(--accent-2);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--surface-2);
+  margin-top: auto;
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-2);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
 /* ── Une offre : titre, description, prix ────────────────────────── */
@@ -979,8 +891,8 @@ a.button--primary:hover{
 .offer h4 {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 8px 10px;
+  align-items: center;
   font-size: 1.04rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -996,12 +908,12 @@ a.button--primary:hover{
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0;
   padding: 0;
-  list-style: none;
+  margin: 0;
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--muted);
+  list-style: none;
 }
 
 .offer__features li {
@@ -1032,18 +944,18 @@ a.button--primary:hover{
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin: 6px 0 0;
   padding: 12px 14px;
+  margin: 6px 0 0;
+  list-style: none;
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--bg);
-  list-style: none;
 }
 
 .offer__prices li {
   display: flex;
-  align-items: baseline;
   gap: 10px;
+  align-items: baseline;
   font-family: var(--font-heading);
   font-size: 0.82rem;
   line-height: 1.4;
@@ -1057,36 +969,36 @@ a.button--primary:hover{
 /* Les pointillés, placés entre le libellé et le prix grâce à order */
 .offer__prices li::before {
   content: "";
-  order: 1;
   flex: 1 1 16px;
+  order: 1;
   min-width: 16px;
   border-bottom: 1px dotted var(--line-strong);
   transform: translateY(-0.3em);
 }
 
 .offer__prices b {
-  order: 2;
   flex: 0 0 auto;
+  order: 2;
   font-size: 0.98rem;
   font-weight: 800;
-  white-space: nowrap;
   color: var(--accent);
+  white-space: nowrap;
 }
 
 /* ── Bas de section : frais de déplacement + bouton devis ────────── */
 .services__footer {
   display: flex;
   flex-wrap: wrap;
+  gap: 16px 24px;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  margin-top: clamp(24px, 3.5vw, 36px);
   padding: 18px 22px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-lg);
+  margin-top: clamp(24px, 3.5vw, 36px);
   font-family: var(--font-heading);
   font-size: 0.82rem;
   color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
 }
 
 .services__footer p {
@@ -1096,8 +1008,8 @@ a.button--primary:hover{
 /* ── Mobile ──────────────────────────────────────────────────────── */
 @media (max-width: 560px) {
   .service-card__header {
-    align-items: flex-start;
     gap: 13px;
+    align-items: flex-start;
   }
 
   .service-card__icon {
@@ -1127,6 +1039,67 @@ a.button--primary:hover{
    Les vidéos sont presque toutes verticales (9:16) : grille de cartes
    portrait, 3 par ligne (2 sur mobile) — jamais de ligne incomplète.
    ═══════════════════════════════════════════════════════════════════ */
+
+/* Boutons de filtre, créés par script.js : le bouton actif porte
+   aria-pressed="true". */
+.portofolio_filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.filter-video {
+  padding: 9px 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-transform: capitalize; /* « particulier » → « Particulier » */
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .filter-video:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.filter-video[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.filter-video:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-video {
+    transition: none;
+  }
+  .filter-video:active {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-video {
+    padding: 8px 14px;
+    font-size: 0.88rem;
+  }
+}
+
 .portfolio__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1160,8 +1133,8 @@ a.button--primary:hover{
 .video-card__body {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 10px;
+  align-items: flex-start;
   padding: 16px 18px 20px;
 }
 
@@ -1207,17 +1180,17 @@ a.button--primary:hover{
      --reach longueur horizontale du coude, depuis le bord de la carte
    ═══════════════════════════════════════════════════════════════════ */
 .timeline {
-  --card: 46;          /* carte = 46 % de la largeur */
-  --reach: 31;         /* le coude arrive au centre de la carte suivante */
-  --gap: 0px;          /* espace vertical entre deux cartes */
-  --overlap: 40px;     /* chevauchement vertical (cartes en quinconce) */
+  --card: 46; /* carte = 46 % de la largeur */
+  --reach: 31; /* le coude arrive au centre de la carte suivante */
+  --gap: 0px; /* espace vertical entre deux cartes */
+  --overlap: 40px; /* chevauchement vertical (cartes en quinconce) */
   --path: 3px dashed var(--accent-2);
   --path-radius: 28px;
 
   display: flex;
   flex-direction: column;
-  margin: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
   counter-reset: step;
 }
@@ -1227,14 +1200,14 @@ a.button--primary:hover{
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 10px;
+  align-items: flex-start;
   width: calc(var(--card) * 1%);
   padding: 34px clamp(18px, 2vw, 26px) clamp(18px, 2vw, 24px);
+  counter-increment: step;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  counter-increment: step;
 }
 
 .timeline__step + .timeline__step {
@@ -1255,13 +1228,13 @@ a.button--primary:hover{
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  background: var(--surface);
   font-family: var(--font-heading);
   font-size: 0.88rem;
   font-weight: 800;
   color: var(--accent);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
   transition:
     background 0.3s ease,
     color 0.3s ease,
@@ -1270,15 +1243,15 @@ a.button--primary:hover{
 
 /* Dernière étape (les livrables) : rond plein pour marquer l'arrivée */
 .timeline__step:last-child::before {
-  background: var(--accent);
   color: var(--on-accent);
+  background: var(--accent);
 }
 
 /* Survol d'une étape : son numéro se remplit et grossit légèrement */
 @media (hover: hover) {
   .timeline__step:hover::before {
-    background: var(--accent);
     color: var(--on-accent);
+    background: var(--accent);
     transform: scale(1.12);
   }
 }
@@ -1289,9 +1262,9 @@ a.button--primary:hover{
 .timeline__step:not(:last-child)::after {
   content: "";
   position: absolute;
-  z-index: -1;
   top: 50%;
   bottom: calc(var(--overlap) - var(--gap));
+  z-index: -1;
   width: calc(100% * var(--reach) / var(--card));
   border-top: var(--path);
 }
@@ -1323,8 +1296,8 @@ a.button--primary:hover{
       dans la marge qui reste de chaque côté ───────────────────────── */
 @media (max-width: 900px) {
   .timeline {
-    --card: 88;        /* carte = 88 % de la largeur */
-    --reach: 6;        /* le coude descend dans la marge de 12 % */
+    --card: 88; /* carte = 88 % de la largeur */
+    --reach: 6; /* le coude descend dans la marge de 12 % */
     --gap: 44px;
     --overlap: 0px;
     --path-radius: 18px;
@@ -1338,20 +1311,304 @@ a.button--primary:hover{
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   10 bis. CADRE RÉGLEMENTAIRE, ZONE D'INTERVENTION, FAQ
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── CADRE RÉGLEMENTAIRE : quatre blocs courts marqués d'un filet doré ──
+   Pas de carte, pas d'ombre : le filet suffit à délimiter chaque bloc. */
+.rules__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 36px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.rules__item {
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--accent-2);
+}
+
+.rules__title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.rules__item p {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1000px) {
+  .rules__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .rules__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── ZONE D'INTERVENTION : texte + pastilles à gauche, carte à droite ── */
+.zone__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+.zone__title {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.zone__text > p {
+  color: var(--ink-2);
+}
+
+.zone__towns-label {
+  margin: 22px 0 10px;
+  font-weight: 600;
+}
+
+.zone__towns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.zone__towns .tag {
+  font-size: 0.8rem;
+}
+
+/* Communes hors rayon : pastille en pointillés, comme le cercle extérieur */
+.tag--far {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  border-style: dashed;
+}
+
+.zone__note {
+  padding: 12px 16px;
+  margin: 24px 0;
+  font-size: 0.95rem;
+  background: var(--surface);
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.zone__map {
+  padding: clamp(12px, 2vw, 20px);
+  margin: 0;
+  background: linear-gradient(160deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.zone__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.zone__map figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.zone__ring {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.zone__ring-far {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-dasharray: 6 6;
+  stroke-width: 1.5;
+}
+
+.zone__ring-label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+
+.zone__ring-label--far {
+  fill: var(--accent-2);
+}
+
+.zone__town circle,
+.zone__town path {
+  fill: var(--ink-2);
+}
+
+.zone__town text {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  fill: var(--ink-2);
+}
+
+/* Liseré clair autour des textes : les cercles ne les coupent plus */
+.zone__map text {
+  stroke: var(--surface);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+.zone__town--far circle {
+  fill: var(--surface);
+  stroke: var(--accent-2);
+  stroke-width: 2;
+}
+
+.zone__base circle {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+
+.zone__base text {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+/* Tablette et mobile : la carte passe sous le texte */
+@media (max-width: 900px) {
+  .zone__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zone__map {
+    max-width: 560px;
+  }
+}
+
+/* ── FAQ : questions dépliantes en <details> / <summary> ── */
+.faq__list {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+}
+
+.faq__item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.faq__item[open] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: 0 14px 32px -22px
+    color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.faq__question {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  font-weight: 600;
+  list-style: none; /* masque le triangle par défaut (Firefox, Chrome) */
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none; /* masque le triangle par défaut (Safari) */
+}
+
+/* Chevron : deux bordures d'un carré tourné de 45° */
+.faq__question::after {
+  content: "";
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transition: transform 0.25s ease;
+  transform: rotate(45deg);
+}
+
+.faq__item[open] .faq__question::after {
+  margin-top: 4px;
+  transform: rotate(-135deg); /* pointe vers le haut */
+}
+
+@media (hover: hover) {
+  .faq__question:hover {
+    color: var(--accent);
+  }
+}
+
+.faq__question:focus-visible {
+  border-radius: var(--radius-md);
+  outline-offset: -2px;
+}
+
+.faq__answer {
+  padding: 0 20px 18px;
+  color: var(--ink-2);
+}
+
+.faq__more {
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.faq__more a {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .faq__question {
+    padding: 16px;
+  }
+  .faq__answer {
+    padding: 0 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__item,
+  .faq__question::after {
+    transition: none;
+  }
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    10 ter. SECTION « CONTACT » — formulaire + coordonnées
    Le formulaire à gauche, la carte de coordonnées à droite ;
    les deux s'empilent sous 900 px.
-   Classes d'état prévues pour le JS (bloc 6 de script.js) :
+   Classes d'état prévues pour le JS du formulaire :
      .form-field.is-invalid       champ mal rempli (bordure rouge)
      .contact-form__status.is-error / .is-success   message global
    ═══════════════════════════════════════════════════════════════════ */
 .contact__layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  align-items: start;
   gap: clamp(20px, 3vw, 36px);
+  align-items: start;
 }
 
 @media (max-width: 900px) {
@@ -1366,10 +1623,11 @@ a.button--primary:hover{
   flex-direction: column;
   gap: 20px;
   padding: clamp(20px, 3.5vw, 40px);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: 0 24px 60px -40px color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 24px 60px -40px
+    color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 /* Deux champs côte à côte, l'un sous l'autre sur mobile */
@@ -1407,8 +1665,8 @@ a.button--primary:hover{
 
 .form-field__optional {
   margin-left: 4px;
-  font-weight: 400;
   font-size: 0.76rem;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -1416,14 +1674,12 @@ a.button--primary:hover{
 .form-field select,
 .form-field textarea {
   width: 100%;
-  min-height: 48px;          /* cible tactile confortable */
+  min-height: 48px; /* cible tactile confortable */
   padding: 12px 14px;
+  font-size: 1rem;
+  background: var(--bg);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  background: var(--bg);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--ink);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -1445,15 +1701,15 @@ a.button--primary:hover{
 .form-field select {
   padding-right: 42px;
   appearance: none;
+  cursor: pointer;
   background-image:
     linear-gradient(45deg, transparent 50%, var(--accent) 50%),
     linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-repeat: no-repeat;
   background-position:
     right 20px center,
     right 15px center;
   background-size: 5px 5px;
-  background-repeat: no-repeat;
-  cursor: pointer;
 }
 
 .form-field input:hover,
@@ -1466,9 +1722,9 @@ a.button--primary:hover{
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
   background: var(--surface);
+  border-color: var(--accent);
+  outline: none;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
@@ -1486,14 +1742,14 @@ a.button--primary:hover{
 
 /* ── Choix « professionnel / particulier » en pastilles ──────────── */
 .form-choice {
-  margin: 0;
   padding: 0;
+  margin: 0;
   border: 0;
 }
 
 .form-choice legend {
-  margin-bottom: 7px;
   padding: 0;
+  margin-bottom: 7px;
 }
 
 .form-choice__options {
@@ -1513,14 +1769,14 @@ a.button--primary:hover{
 
 .form-choice__options label {
   padding: 10px 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--bg);
   font-family: var(--font-heading);
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
@@ -1532,9 +1788,9 @@ a.button--primary:hover{
 }
 
 .form-choice__options input:checked + label {
-  border-color: var(--accent);
-  background: var(--accent);
   color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .form-choice__options input:focus-visible + label {
@@ -1545,11 +1801,11 @@ a.button--primary:hover{
 /* ── Case de consentement RGPD ───────────────────────────────────── */
 .form-consent {
   display: flex;
-  align-items: flex-start;
   gap: 12px;
+  align-items: flex-start;
   padding: 14px 16px;
-  border-radius: var(--radius-md);
   background: var(--surface-2);
+  border-radius: var(--radius-md);
 }
 
 .form-consent input {
@@ -1580,9 +1836,9 @@ a.button--primary:hover{
 .contact-form__footer {
   display: flex;
   flex-wrap: wrap;
+  gap: 14px;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
 }
 
 .contact-form__legend {
@@ -1619,36 +1875,35 @@ a.button--primary:hover{
 /* ── Message global (erreur ou confirmation), rempli par le JS ───── */
 .contact-form__status {
   padding: 14px 16px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--surface-2);
   font-family: var(--font-heading);
   font-size: 0.88rem;
-  color: var(--ink);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
 .contact-form__status.is-error {
-  border-left-color: var(--error);
   background: color-mix(in srgb, var(--error) 8%, var(--surface));
+  border-left-color: var(--error);
 }
 
 .contact-form__status.is-success {
-  border-left-color: var(--ok);
   background: color-mix(in srgb, var(--ok) 10%, var(--surface));
+  border-left-color: var(--ok);
 }
 
 /* ── Carte de coordonnées ────────────────────────────────────────── */
 .contact-info {
   position: relative;
-  overflow: hidden;
   padding: clamp(22px, 3vw, 34px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  overflow: hidden;
   background: linear-gradient(
     155deg,
     var(--deep) 0%,
     color-mix(in srgb, var(--accent-soft) 80%, var(--deep)) 100%
   );
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
 }
 
 /* Cercle décoratif dans le coin en bas à droite */
@@ -1659,9 +1914,9 @@ a.button--primary:hover{
   bottom: -80px;
   width: 200px;
   height: 200px;
+  pointer-events: none;
   border: 2px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
   border-radius: 50%;
-  pointer-events: none;
 }
 
 .contact-info__title {
@@ -1678,22 +1933,22 @@ a.button--primary:hover{
   display: flex;
   flex-direction: column;
   gap: 18px;
-  margin: 24px 0 0;
   padding: 0;
+  margin: 24px 0 0;
   list-style: none;
 }
 
 .contact-info__list li {
   display: flex;
-  align-items: flex-start;
   gap: 14px;
+  align-items: flex-start;
 }
 
 .contact-info__list li > div {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 2px 10px;
+  align-items: center;
   min-width: 0;
 }
 
@@ -1702,10 +1957,11 @@ a.button--primary:hover{
   width: 42px;
   height: 42px;
   padding: 10px;
-  border-radius: 50%;
-  background: var(--surface);
   color: var(--accent);
-  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+  background: var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px -10px
+    color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .contact-info__label {
@@ -1713,18 +1969,18 @@ a.button--primary:hover{
   font-family: var(--font-heading);
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 .contact-info__value {
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
-  overflow-wrap: anywhere;
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 a.contact-info__value:hover {
@@ -1734,22 +1990,22 @@ a.contact-info__value:hover {
 /* Bouton « Copier » à côté de l'adresse e-mail */
 .copy-button {
   padding: 3px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface);
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--ink-2);
   cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   transition:
     border-color 0.2s ease,
     color 0.2s ease;
 }
 
 .copy-button:hover {
-  border-color: var(--accent);
   color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* Trois engagements en bas de la carte */
@@ -1757,21 +2013,21 @@ a.contact-info__value:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 26px 0 0;
   padding: 20px 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  margin: 26px 0 0;
   list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .contact-info__promises li {
+  position: relative;
   padding: 5px 12px 5px 26px;
-  border-radius: 999px;
-  background: var(--surface);
   font-family: var(--font-heading);
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--ink-2);
-  position: relative;
+  background: var(--surface);
+  border-radius: 999px;
 }
 
 /* Petite coche devant chaque engagement */
@@ -1787,24 +2043,15 @@ a.contact-info__value:hover {
   transform: translateY(-70%) rotate(-45deg);
 }
 
-
-/* ═══════════════════════════════════════════════════════════════════
-   10 bis. SECTIONS À ÉCRIRE
-   Cadre réglementaire, Zone d'intervention, FAQ.
-   Réutilise les classes des blocs 3 et 4 : .container, .section-header,
-   .section-label, .grid, .card, .tag, .button…
-   Les couleurs passent TOUJOURS par les variables du bloc 1.
-   ═══════════════════════════════════════════════════════════════════ */
-
 /* ═══════════════════════════════════════════════════════════════════
    11. PIED DE PAGE
    ═══════════════════════════════════════════════════════════════════ */
 .site-footer {
   padding-block: clamp(40px, 6vw, 64px) 28px;
-  border-top: 1px solid var(--line);
-  background: var(--deep-2);
   font-size: 0.9rem;
   color: var(--on-deep-muted);
+  background: var(--deep-2);
+  border-top: 1px solid var(--line);
 }
 
 /* 3 colonnes, puis 2, puis 1 */
@@ -1830,23 +2077,22 @@ a.contact-info__value:hover {
   margin-bottom: 14px;
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--on-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
 }
 
 .site-footer ul {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 
 .site-footer a {
   text-decoration: none;
-  color: var(--on-deep-muted);
   transition: color 0.18s;
 }
 
@@ -1858,16 +2104,42 @@ a.contact-info__value:hover {
   color: var(--on-deep);
 }
 
+/* Lien Instagram : l'icône grossit légèrement au survol */
+.site-footer__social {
+  display: inline-block;
+  gap:10px;
+  margin-top: 14px;
+  transition: transform 0.2s ease;
+}
+
+.site-footer__social img {
+  display: block;
+}
+
+.site-footer__social:hover {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__social {
+    transition: none;
+  }
+
+  .site-footer__social:hover {
+    transform: none;
+  }
+}
+
 /* Ligne du bas : copyright + localisation */
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 12px 24px;
-  margin-top: clamp(30px, 5vw, 48px);
+  justify-content: space-between;
   padding-top: 22px;
-  border-top: 1px solid var(--deep-line);
+  margin-top: clamp(30px, 5vw, 48px);
   font-size: 0.82rem;
+  border-top: 1px solid var(--deep-line);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -1877,13 +2149,12 @@ a.contact-info__value:hover {
 /* Bandeau de titre en haut de page */
 .legal-header {
   padding-block: clamp(38px, 6vw, 64px) clamp(26px, 4vw, 40px);
-  border-bottom: 1px solid var(--line);
   background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
 }
 
 .legal-header h1 {
   font-size: clamp(1.9rem, 4.4vw, 3rem);
-  color: var(--ink);
 }
 
 /* « Dernière mise à jour : … » */
@@ -1892,21 +2163,21 @@ a.contact-info__value:hover {
   font-family: var(--font-heading);
   font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
   color: var(--muted);
+  letter-spacing: 0.03em;
 }
 
 /* Lien « ← Retour à l'accueil » */
 .back-link {
   display: inline-flex;
-  align-items: center;
   gap: 7px;
+  align-items: center;
   margin-bottom: 18px;
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 600;
-  text-decoration: none;
   color: var(--muted);
+  text-decoration: none;
 }
 
 .back-link:hover {
@@ -1920,11 +2191,11 @@ a.contact-info__value:hover {
 }
 
 .legal-content h2 {
+  padding-bottom: 9px;
   margin-top: 44px;
   margin-bottom: 14px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--line);
   font-size: 1.35rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .legal-content h2:first-of-type {
@@ -1935,7 +2206,6 @@ a.contact-info__value:hover {
   margin-top: 26px;
   margin-bottom: 8px;
   font-size: 1.02rem;
-  color: var(--ink);
 }
 
 .legal-content p {
@@ -1946,8 +2216,8 @@ a.contact-info__value:hover {
 
 .legal-content ul,
 .legal-content ol {
-  margin: 0 0 16px;
   padding-left: 22px;
+  margin: 0 0 16px;
   color: var(--ink-2);
 }
 
@@ -1969,24 +2239,24 @@ a.contact-info__value:hover {
 .legal-content table {
   width: 100%;
   margin-bottom: 18px;
-  border-collapse: collapse;
   font-family: var(--font-heading);
   font-size: 0.92rem;
+  border-collapse: collapse;
 }
 
 .legal-content th,
 .legal-content td {
   padding: 11px 13px;
-  border: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
+  border: 1px solid var(--line);
 }
 
 .legal-content th {
-  background: var(--surface-2);
   font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--surface-2);
 }

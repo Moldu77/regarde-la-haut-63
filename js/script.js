@@ -8,31 +8,11 @@
 (function () {
   "use strict";
 
-  /* const par défaut, let seulement si la variable doit être réaffectée.
-     var est à éviter : sa portée est la fonction entière (pas le bloc)
-     et il est « remonté » en haut de la fonction, source de bugs. */
   const siteHeader = document.getElementById("site-header");
   const mainNav = document.getElementById("main-nav");
   const menuToggle = document.getElementById("menu-toggle");
 
-  /* Respecte le réglage système « réduire les animations ».
-     À appeler avant toute animation de défilement. */
-  function prefersReduced() {
-    try {
-      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  /* ───────────────────────────────────────────────────────────────
-     1. MENU MOBILE — fourni comme modèle
-     Observe trois choses, tu les réutiliseras partout ensuite :
-       · on vérifie que l'élément existe avant d'y toucher ;
-       · on bascule la visibilité avec .hidden, pas avec style.display ;
-       · on tient aria-expanded à jour, sinon le menu est muet pour
-         un lecteur d'écran.
-     ─────────────────────────────────────────────────────────────── */
+  /* 1. MENU MOBILE */
   function isMobile() {
     return window.matchMedia("(max-width: 920px)").matches;
   }
@@ -70,67 +50,63 @@
     });
   }
 
-  /* ───────────────────────────────────────────────────────────────
-     2. OMBRE DU HEADER AU DÉFILEMENT — À ÉCRIRE
-     Objectif : ajouter la classe "is-scrolled" sur #site-header dès que la page
-     a défilé de plus de 12 px, la retirer sinon.
+  /* 2. OMBRE DU HEADER AU DÉFILEMENT */
+  if (siteHeader) {
+    let ticking = false; // une mise à jour est-elle déjà prévue ?
 
-     Indices :
-       · window.pageYOffset donne la position de défilement ;
-       · element.classList.toggle("is-scrolled", condition) fait les deux
-         sens en une ligne ;
-       · l'événement scroll se déclenche des dizaines de fois par
-         seconde : passe { passive: true } en 3e argument, et regarde
-         requestAnimationFrame pour ne travailler qu'une fois par image.
-     ─────────────────────────────────────────────────────────────── */
+    const updateHeader = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+      ticking = false;
+    };
 
- 
+    const scrollHandler = () => {
+      if (ticking) return; // déjà prévue pour la prochaine image
+      ticking = true;
+      requestAnimationFrame(updateHeader);
+    };
 
-  /* ───────────────────────────────────────────────────────────────
-     4. FILTRES DES RÉALISATIONS — À ÉCRIRE
-     Objectif : les boutons Tout / Particuliers / Professionnels
-     affichent ou masquent les cartes.
+    window.addEventListener("scroll", scrollHandler, { passive: true });
+    updateHeader(); // état correct si la page est rechargée déjà défilée
+  }
 
-     Structure HTML prévue :
-       <button data-filter="particulier" aria-pressed="false">
-       <article class="work-item" data-cat="particulier">
+  /* 3. FILTRES DES RÉALISATIONS */
+  const portofolioFilter = document.querySelector(".portofolio_filter");
+  const videoRealisation = document.querySelectorAll(".video-card");
 
-     Indices :
-       · btn.dataset.filter lit data-filter ;
-       · au clic, mets aria-pressed="true" sur le bouton cliqué et
-         "false" sur les autres — une boucle sur tous les boutons avec
-         String(b === btn) suffit ;
-       · puis masque chaque carte dont data-cat ne correspond pas,
-         sauf si le filtre vaut "all" ;
-       · utilise it.hidden, le CSS prévoit déjà .work-item[hidden].
-     ─────────────────────────────────────────────────────────────── */
+  const filterArr = ["Tous", "particulier", "professionnel", "patrimoine"];
 
-  /* ───────────────────────────────────────────────────────────────
-     6. FORMULAIRE DE DEVIS — À ÉCRIRE
-     Objectif : valider les champs obligatoires, afficher un message
-     clair si quelque chose manque, sinon afficher la confirmation.
+  filterArr.forEach((filter) => {
+    const button = document.createElement("button");
+    button.classList.add("filter-video");
+    button.dataset.label = filter;
+    button.textContent = filter;
+    button.setAttribute("aria-pressed", String(filter === "Tous")); // « Tous » actif au départ
+    portofolioFilter.appendChild(button);
+    button.addEventListener("click", (e) => {
+      const allButtons = document.querySelectorAll(".filter-video");
 
-     Indices :
-       · e.preventDefault() en premier, sinon la page se recharge ;
-       · construis un tableau "missing" des champs vides, puis un seul
-         message : "Il manque " + missing.join(", ") + "." — c'est plus
-         utile qu'une erreur par champ ;
-       · n'oublie pas la case RGPD : elle est obligatoire ;
-       · mets le focus sur le premier champ fautif, c'est ce qui fait
-         la différence pour la navigation au clavier ;
-       · regex d'e-mail suffisante ici : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/ ;
-       · un site statique n'envoie rien : la confirmation est pour plus
-         tard, quand le formulaire sera branché (voir README.md).
-     ─────────────────────────────────────────────────────────────── */
+      allButtons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", "false");
+      });
+      button.setAttribute("aria-pressed", "true");
+      videoRealisation.forEach((video) => {
+        if (video.dataset.label === filter || filter === "Tous") {
+          video.style.display = "block";
+        } else {
+          video.style.display = "none";
+        }
+      });
+    });
+  });
 
-  /* ───────────────────────────────────────────────────────────────
-     7. BOUTONS « COPIER » — À ÉCRIRE
-     Objectif : copier l'adresse e-mail au clic, et le dire à l'usager.
+  /* 4. BOUTON « COPIER » L'ADRESSE E-MAIL */
+const emailToCopy = document.getElementById('contact-email-address');
+const copyBtn = document.querySelector('.copy-button');
 
-     Indices :
-       · navigator.clipboard.writeText(texte) renvoie une promesse ;
-       · elle ÉCHOUE dans certains contextes : enchaîne un .catch() et
-         prévois un repli, ne laisse jamais le bouton sans réaction ;
-       · remets le libellé d'origine après ~1,5 s avec setTimeout.
-     ─────────────────────────────────────────────────────────────── */
+copyBtn.addEventListener("click",(e)=>{
+  navigator.clipboard.writeText(emailToCopy.textContent)
+  .then(()=>{copyBtn.textContent="email copié !"; setTimeout(()=>{copyBtn.textContent="Copier"},1500)})
+  .catch(()=>{copyBtn.textContent="échec de la copie"})
+})
+
 })();
