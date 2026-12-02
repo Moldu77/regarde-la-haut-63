@@ -62,7 +62,7 @@
         "@type": "ProfessionalService",
         "name": "Regarde là haut 63",
         "alternateName": "Regarde là haut",
-        "description": "Télépilote de drone (droniste) basée à Thiers : photos et vidéos par drone et au sol pour particuliers et professionnels dans le Puy-de-Dôme et l'Allier.",
+        "description": "Télépilote de drone (droniste) basée à Thiers : photos et vidéos par drone et au sol pour particuliers et professionnels dans le Puy-de-Dôme, l'Allier et la Loire.",
         "url": "https://www.regardelahaut63.fr/",
         "logo": "https://www.regardelahaut63.fr/img/favicons/favicon-192.png",
         "image": "https://www.regardelahaut63.fr/img/og-image.jpg",
@@ -80,13 +80,15 @@
           { "@type": "City", "name": "Vichy" },
           { "@type": "City", "name": "Riom" },
           { "@type": "City", "name": "Ambert" },
+          { "@type": "City", "name": "Saint-Étienne" },
           { "@type": "City", "name": "Issoire" },
           { "@type": "City", "name": "Courpière" },
           { "@type": "City", "name": "Lezoux" },
           { "@type": "City", "name": "Billom" },
           { "@type": "City", "name": "Puy-Guillaume" },
           { "@type": "AdministrativeArea", "name": "Puy-de-Dôme" },
-          { "@type": "AdministrativeArea", "name": "Allier" }
+          { "@type": "AdministrativeArea", "name": "Allier" },
+          { "@type": "AdministrativeArea", "name": "Loire" }
         ],
         "knowsAbout": [
           "Prise de vue par drone",
@@ -838,7 +840,8 @@
             <p class="intro-text">
               Télépilote de drone basée à Thiers, je me déplace chez les
               particuliers comme chez les professionnels, du bassin thiernois au
-              Livradois-Forez, jusqu'à Clermont-Ferrand, Riom, Vichy ou Ambert.
+              Livradois-Forez, jusqu'à Clermont-Ferrand, Riom, Vichy, Ambert et
+              même Saint-Étienne.
             </p>
           </div>
 
@@ -871,6 +874,7 @@
                 <li class="tag tag--far">Clermont-Ferrand</li>
                 <li class="tag tag--far">Vichy</li>
                 <li class="tag tag--far">Ambert</li>
+                <li class="tag tag--far">Saint-Étienne</li>
               </ul>
 
               <p class="zone__note">
@@ -897,7 +901,8 @@
                   Carte schématique : rayon de 25 km sans frais autour de
                   Thiers, avec Courpière, Lezoux, Puy-Guillaume,
                   Celles-sur-Durolle, Maringues et Billom à l'intérieur ;
-                  Clermont-Ferrand, Vichy et Ambert au-delà.
+                  Clermont-Ferrand, Vichy et Ambert au-delà, et Saint-Étienne à
+                  environ 80 km au sud-est.
                 </title>
 
                 <circle class="zone__ring-far" cx="200" cy="180" r="150" />
@@ -939,7 +944,17 @@
                 </g>
                 <g class="zone__town zone__town--far">
                   <circle cx="260" cy="316" r="4" />
-                  <text x="268" y="320">Ambert</text>
+                  <text x="252" y="320" text-anchor="end">Ambert</text>
+                </g>
+
+                <!-- Saint-Étienne (≈ 80 km) sort de la carte : flèche dans sa
+                     direction réelle, vers le sud-est -->
+                <g class="zone__town zone__town--far zone__town--away">
+                  <path d="M330 274 L378 308" />
+                  <path class="zone__arrow-head" d="M368 309 L378 308 L374 299" />
+                  <text x="398" y="328" text-anchor="end">
+                    Saint-Étienne · 80 km
+                  </text>
                 </g>
 
                 <g class="zone__base">

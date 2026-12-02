@@ -1476,6 +1476,20 @@ section {
   stroke-width: 2;
 }
 
+/* Ville hors carte (Saint-Étienne) : flèche en pointillés dorés */
+.zone__town--away path {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+}
+
+.zone__town--away .zone__arrow-head {
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
+
 .zone__base circle {
   fill: var(--accent);
   stroke: var(--surface);
