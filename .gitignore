@@ -17,6 +17,9 @@ desktop.ini
 *.pem
 ftp-config*
 
+# Notes privées de mise en ligne (procédure OVH, infos manquantes)
+MISE-EN-LIGNE.txt
+
 # Sources des médias (lourdes, hors du site livré)
 rushes/
 *.mov
