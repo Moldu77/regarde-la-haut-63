@@ -100,13 +100,63 @@
   });
 
   /* 4. BOUTON « COPIER » L'ADRESSE E-MAIL */
-const emailToCopy = document.getElementById('contact-email-address');
-const copyBtn = document.querySelector('.copy-button');
+  const emailToCopy = document.getElementById("contact-email-address");
+  const copyBtn = document.querySelector(".copy-button");
 
-copyBtn.addEventListener("click",(e)=>{
-  navigator.clipboard.writeText(emailToCopy.textContent)
-  .then(()=>{copyBtn.textContent="email copié !"; setTimeout(()=>{copyBtn.textContent="Copier"},1500)})
-  .catch(()=>{copyBtn.textContent="échec de la copie"})
-})
+  copyBtn.addEventListener("click", (e) => {
+    navigator.clipboard
+      .writeText(emailToCopy.textContent)
+      .then(() => {
+        copyBtn.textContent = "email copié !";
+        setTimeout(() => {
+          copyBtn.textContent = "Copier";
+        }, 1500);
+      })
+      .catch(() => {
+        copyBtn.textContent = "échec de la copie";
+      });
+  });
 
+  /* 5. ENVOI DU FORMULAIRE DE CONTACT */
+  const contactForm = document.getElementById("contact-form");
+  const contactStatus = document.getElementById("contact-status");
+
+  if (contactForm && contactStatus) {
+    const submitBtn = contactForm.querySelector('[type="submit"]');
+
+    const showStatus = (message, type) => {
+      contactStatus.textContent = message;
+      contactStatus.classList.remove("is-success", "is-error");
+      contactStatus.classList.add(type);
+      contactStatus.hidden = false;
+    };
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault(); // on reste sur la page au lieu d'aller chez Formspree
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) throw new Error();
+
+        contactForm.reset(); // vide tous les champs
+        showStatus(
+          "Merci ! Votre demande a bien été envoyée, je vous réponds rapidement.",
+          "is-success",
+        );
+      } catch {
+        showStatus(
+          "L'envoi a échoué. Réessayez ou écrivez-moi directement par e-mail.",
+          "is-error",
+        );
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
 })();
